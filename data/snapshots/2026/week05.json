@@ -1,0 +1,1320 @@
+{
+  "captured_at": "2026-10-07T22:49:15+00:00",
+  "names": {
+    "1": "Running Back to Last",
+    "10": "cheeeeese",
+    "4": "T Money",
+    "5": "Winston's Losers",
+    "6": " Sam rice ",
+    "7": "Back 2 Back",
+    "8": "Waymo Points Than You",
+    "9": "53 Crab Legs"
+  },
+  "nfl_week_at_capture": 5,
+  "records": {
+    "1": [
+      1,
+      3,
+      492.26
+    ],
+    "10": [
+      3,
+      1,
+      562.04
+    ],
+    "4": [
+      3,
+      1,
+      553.42
+    ],
+    "5": [
+      2,
+      2,
+      440.22
+    ],
+    "6": [
+      1,
+      3,
+      561.96
+    ],
+    "7": [
+      3,
+      1,
+      525.04
+    ],
+    "8": [
+      2,
+      2,
+      535.04
+    ],
+    "9": [
+      1,
+      3,
+      523.14
+    ]
+  },
+  "results_week": 5,
+  "schema": 1,
+  "season": 2026,
+  "teams": {
+    "1": [
+      {
+        "actual": null,
+        "espn_id": 4430807,
+        "injury_status": "ACTIVE",
+        "name": "Bijan Robinson",
+        "position": "RB",
+        "projected": 22.2338087,
+        "slot_id": 2
+      },
+      {
+        "actual": null,
+        "espn_id": 4685382,
+        "injury_status": "ACTIVE",
+        "name": "Omarion Hampton",
+        "position": "RB",
+        "projected": 11.59120247,
+        "slot_id": 20
+      },
+      {
+        "actual": null,
+        "espn_id": 4428331,
+        "injury_status": "QUESTIONABLE",
+        "name": "Rashee Rice",
+        "position": "WR",
+        "projected": 0.0,
+        "slot_id": 20
+      },
+      {
+        "actual": null,
+        "espn_id": 4259545,
+        "injury_status": "QUESTIONABLE",
+        "name": "D'Andre Swift",
+        "position": "RB",
+        "projected": 14.15283494,
+        "slot_id": 2
+      },
+      {
+        "actual": null,
+        "espn_id": 4572680,
+        "injury_status": "ACTIVE",
+        "name": "Tucker Kraft",
+        "position": "TE",
+        "projected": 10.44499838,
+        "slot_id": 6
+      },
+      {
+        "actual": null,
+        "espn_id": -16034,
+        "injury_status": null,
+        "name": "Texans D/ST",
+        "position": "D/ST",
+        "projected": 9.31931052,
+        "slot_id": 16
+      },
+      {
+        "actual": null,
+        "espn_id": 4608686,
+        "injury_status": "QUESTIONABLE",
+        "name": "Kyle Monangai",
+        "position": "RB",
+        "projected": 10.61368018,
+        "slot_id": 20
+      },
+      {
+        "actual": null,
+        "espn_id": 3121023,
+        "injury_status": "QUESTIONABLE",
+        "name": "Dallas Goedert",
+        "position": "TE",
+        "projected": 10.85843088,
+        "slot_id": 21
+      },
+      {
+        "actual": null,
+        "espn_id": 4689936,
+        "injury_status": "ACTIVE",
+        "name": "Jake Bates",
+        "position": "K",
+        "projected": 10.76088085,
+        "slot_id": 17
+      },
+      {
+        "actual": null,
+        "espn_id": 4429615,
+        "injury_status": "QUESTIONABLE",
+        "name": "Zay Flowers",
+        "position": "WR",
+        "projected": 13.97553895,
+        "slot_id": 4
+      },
+      {
+        "actual": null,
+        "espn_id": 4569618,
+        "injury_status": "ACTIVE",
+        "name": "Garrett Wilson",
+        "position": "WR",
+        "projected": 14.74974921,
+        "slot_id": 4
+      },
+      {
+        "actual": null,
+        "espn_id": 4360569,
+        "injury_status": "INJURY_RESERVE",
+        "name": "Jordan Mason",
+        "position": "RB",
+        "projected": 0.0,
+        "slot_id": 21
+      },
+      {
+        "actual": null,
+        "espn_id": 4688813,
+        "injury_status": "ACTIVE",
+        "name": "Josh Downs",
+        "position": "WR",
+        "projected": 12.04496346,
+        "slot_id": 20
+      },
+      {
+        "actual": null,
+        "espn_id": 3046779,
+        "injury_status": "ACTIVE",
+        "name": "Jared Goff",
+        "position": "QB",
+        "projected": 19.43451286,
+        "slot_id": 0
+      },
+      {
+        "actual": null,
+        "espn_id": 4701936,
+        "injury_status": "ACTIVE",
+        "name": "Matthew Golden",
+        "position": "WR",
+        "projected": 12.72591651,
+        "slot_id": 20
+      },
+      {
+        "actual": null,
+        "espn_id": 4711533,
+        "injury_status": "ACTIVE",
+        "name": "Ollie Gordon II",
+        "position": "RB",
+        "projected": 10.92918076,
+        "slot_id": 20
+      },
+      {
+        "actual": null,
+        "espn_id": 4887558,
+        "injury_status": "ACTIVE",
+        "name": "Emanuel Wilson",
+        "position": "RB",
+        "projected": 13.61684672,
+        "slot_id": 23
+      },
+      {
+        "actual": null,
+        "espn_id": 4431299,
+        "injury_status": "ACTIVE",
+        "name": "Rome Odunze",
+        "position": "WR",
+        "projected": 10.92341637,
+        "slot_id": 20
+      }
+    ],
+    "10": [
+      {
+        "actual": null,
+        "espn_id": 4374302,
+        "injury_status": "ACTIVE",
+        "name": "Amon-Ra St. Brown",
+        "position": "WR",
+        "projected": 20.00265735,
+        "slot_id": 4
+      },
+      {
+        "actual": null,
+        "espn_id": 4241389,
+        "injury_status": "ACTIVE",
+        "name": "CeeDee Lamb",
+        "position": "WR",
+        "projected": 19.15953242,
+        "slot_id": 4
+      },
+      {
+        "actual": null,
+        "espn_id": 4047646,
+        "injury_status": "INJURY_RESERVE",
+        "name": "A.J. Brown",
+        "position": "WR",
+        "projected": 0.0,
+        "slot_id": 21
+      },
+      {
+        "actual": null,
+        "espn_id": 4258173,
+        "injury_status": "ACTIVE",
+        "name": "Nico Collins",
+        "position": "WR",
+        "projected": 16.45993034,
+        "slot_id": 23
+      },
+      {
+        "actual": null,
+        "espn_id": 4431452,
+        "injury_status": "ACTIVE",
+        "name": "Drake Maye",
+        "position": "QB",
+        "projected": 18.49926213,
+        "slot_id": 20
+      },
+      {
+        "actual": null,
+        "espn_id": 3915511,
+        "injury_status": "ACTIVE",
+        "name": "Joe Burrow",
+        "position": "QB",
+        "projected": 20.10156871,
+        "slot_id": 0
+      },
+      {
+        "actual": null,
+        "espn_id": 5083076,
+        "injury_status": "ACTIVE",
+        "name": "Harold Fannin Jr.",
+        "position": "TE",
+        "projected": 11.97646602,
+        "slot_id": 20
+      },
+      {
+        "actual": null,
+        "espn_id": 4569987,
+        "injury_status": "ACTIVE",
+        "name": "Jaylen Warren",
+        "position": "RB",
+        "projected": 14.51671899,
+        "slot_id": 20
+      },
+      {
+        "actual": null,
+        "espn_id": 4430027,
+        "injury_status": "ACTIVE",
+        "name": "Sam LaPorta",
+        "position": "TE",
+        "projected": 13.09699586,
+        "slot_id": 6
+      },
+      {
+        "actual": null,
+        "espn_id": 4038815,
+        "injury_status": "QUESTIONABLE",
+        "name": "Rico Dowdle",
+        "position": "RB",
+        "projected": 7.95894599,
+        "slot_id": 20
+      },
+      {
+        "actual": null,
+        "espn_id": 4678008,
+        "injury_status": "INJURY_RESERVE",
+        "name": "Jonathon Brooks",
+        "position": "RB",
+        "projected": 0.0,
+        "slot_id": 21
+      },
+      {
+        "actual": null,
+        "espn_id": 4034949,
+        "injury_status": "ACTIVE",
+        "name": "Eddy Pineiro",
+        "position": "K",
+        "projected": 10.3065346,
+        "slot_id": 17
+      },
+      {
+        "actual": null,
+        "espn_id": 4035687,
+        "injury_status": "QUESTIONABLE",
+        "name": "Michael Pittman Jr.",
+        "position": "WR",
+        "projected": 8.44117868,
+        "slot_id": 20
+      },
+      {
+        "actual": null,
+        "espn_id": 4430737,
+        "injury_status": "ACTIVE",
+        "name": "Kyren Williams",
+        "position": "RB",
+        "projected": 17.81435278,
+        "slot_id": 2
+      },
+      {
+        "actual": null,
+        "espn_id": 4361579,
+        "injury_status": "ACTIVE",
+        "name": "Javonte Williams",
+        "position": "RB",
+        "projected": 17.53915091,
+        "slot_id": 2
+      },
+      {
+        "actual": null,
+        "espn_id": -16008,
+        "injury_status": null,
+        "name": "Lions D/ST",
+        "position": "D/ST",
+        "projected": 8.57933456,
+        "slot_id": 20
+      },
+      {
+        "actual": null,
+        "espn_id": 12483,
+        "injury_status": "ACTIVE",
+        "name": "Matthew Stafford",
+        "position": "QB",
+        "projected": 18.20941527,
+        "slot_id": 20
+      },
+      {
+        "actual": null,
+        "espn_id": -16020,
+        "injury_status": null,
+        "name": "Jets D/ST",
+        "position": "D/ST",
+        "projected": 10.73878571,
+        "slot_id": 16
+      }
+    ],
+    "4": [
+      {
+        "actual": null,
+        "espn_id": 3117251,
+        "injury_status": "ACTIVE",
+        "name": "Christian McCaffrey",
+        "position": "RB",
+        "projected": 18.74858355,
+        "slot_id": 2
+      },
+      {
+        "actual": null,
+        "espn_id": 4379399,
+        "injury_status": "ACTIVE",
+        "name": "James Cook III",
+        "position": "RB",
+        "projected": 15.75514669,
+        "slot_id": 2
+      },
+      {
+        "actual": null,
+        "espn_id": 4723086,
+        "injury_status": "ACTIVE",
+        "name": "Colston Loveland",
+        "position": "TE",
+        "projected": 9.65676625,
+        "slot_id": 6
+      },
+      {
+        "actual": null,
+        "espn_id": 4567048,
+        "injury_status": "ACTIVE",
+        "name": "Kenneth Walker III",
+        "position": "RB",
+        "projected": 0.0,
+        "slot_id": 20
+      },
+      {
+        "actual": null,
+        "espn_id": 4372016,
+        "injury_status": "ACTIVE",
+        "name": "Jaylen Waddle",
+        "position": "WR",
+        "projected": 11.34037586,
+        "slot_id": 20
+      },
+      {
+        "actual": null,
+        "espn_id": 4685472,
+        "injury_status": "ACTIVE",
+        "name": "Tetairoa McMillan",
+        "position": "WR",
+        "projected": 0.0,
+        "slot_id": 20
+      },
+      {
+        "actual": null,
+        "espn_id": 4432620,
+        "injury_status": "ACTIVE",
+        "name": "Parker Washington",
+        "position": "WR",
+        "projected": 14.12937761,
+        "slot_id": 4
+      },
+      {
+        "actual": null,
+        "espn_id": 16800,
+        "injury_status": "ACTIVE",
+        "name": "Davante Adams",
+        "position": "WR",
+        "projected": 15.51583796,
+        "slot_id": 4
+      },
+      {
+        "actual": null,
+        "espn_id": 4432710,
+        "injury_status": "ACTIVE",
+        "name": "TreVeyon Henderson",
+        "position": "RB",
+        "projected": 10.56850988,
+        "slot_id": 20
+      },
+      {
+        "actual": null,
+        "espn_id": 4248528,
+        "injury_status": "ACTIVE",
+        "name": "Christian Watson",
+        "position": "WR",
+        "projected": 13.77436492,
+        "slot_id": 23
+      },
+      {
+        "actual": null,
+        "espn_id": 4361741,
+        "injury_status": "ACTIVE",
+        "name": "Brock Purdy",
+        "position": "QB",
+        "projected": 17.94052254,
+        "slot_id": 0
+      },
+      {
+        "actual": null,
+        "espn_id": 4695883,
+        "injury_status": "QUESTIONABLE",
+        "name": "Jalen Coker",
+        "position": "WR",
+        "projected": 0.0,
+        "slot_id": 20
+      },
+      {
+        "actual": null,
+        "espn_id": 4685720,
+        "injury_status": "ACTIVE",
+        "name": "Bryce Young",
+        "position": "QB",
+        "projected": 0.0,
+        "slot_id": 20
+      },
+      {
+        "actual": null,
+        "espn_id": -16014,
+        "injury_status": null,
+        "name": "Rams D/ST",
+        "position": "D/ST",
+        "projected": 7.83566727,
+        "slot_id": 20
+      },
+      {
+        "actual": null,
+        "espn_id": -16030,
+        "injury_status": null,
+        "name": "Jaguars D/ST",
+        "position": "D/ST",
+        "projected": 9.72760676,
+        "slot_id": 16
+      },
+      {
+        "actual": null,
+        "espn_id": 2971573,
+        "injury_status": "ACTIVE",
+        "name": "Ka'imi Fairbairn",
+        "position": "K",
+        "projected": 10.97705461,
+        "slot_id": 17
+      }
+    ],
+    "5": [
+      {
+        "actual": null,
+        "espn_id": 4426515,
+        "injury_status": "ACTIVE",
+        "name": "Puka Nacua",
+        "position": "WR",
+        "projected": 21.6736822,
+        "slot_id": 4
+      },
+      {
+        "actual": null,
+        "espn_id": 4361307,
+        "injury_status": "ACTIVE",
+        "name": "Trey McBride",
+        "position": "TE",
+        "projected": 18.70908595,
+        "slot_id": 6
+      },
+      {
+        "actual": null,
+        "espn_id": 4595348,
+        "injury_status": "QUESTIONABLE",
+        "name": "Malik Nabers",
+        "position": "WR",
+        "projected": 13.54677886,
+        "slot_id": 4
+      },
+      {
+        "actual": null,
+        "espn_id": 4870808,
+        "injury_status": "QUESTIONABLE",
+        "name": "Jeremiyah Love",
+        "position": "RB",
+        "projected": 15.05494685,
+        "slot_id": 2
+      },
+      {
+        "actual": null,
+        "espn_id": 4696981,
+        "injury_status": "QUESTIONABLE",
+        "name": "Cam Skattebo",
+        "position": "RB",
+        "projected": 13.23604264,
+        "slot_id": 2
+      },
+      {
+        "actual": null,
+        "espn_id": 4239993,
+        "injury_status": "QUESTIONABLE",
+        "name": "Tee Higgins",
+        "position": "WR",
+        "projected": 14.25159542,
+        "slot_id": 23
+      },
+      {
+        "actual": null,
+        "espn_id": 4040715,
+        "injury_status": "ACTIVE",
+        "name": "Jalen Hurts",
+        "position": "QB",
+        "projected": 16.12853526,
+        "slot_id": 0
+      },
+      {
+        "actual": null,
+        "espn_id": 4685278,
+        "injury_status": "ACTIVE",
+        "name": "Luther Burden III",
+        "position": "WR",
+        "projected": 12.27514222,
+        "slot_id": 20
+      },
+      {
+        "actual": null,
+        "espn_id": 16737,
+        "injury_status": "QUESTIONABLE",
+        "name": "Mike Evans",
+        "position": "WR",
+        "projected": 12.78645649,
+        "slot_id": 20
+      },
+      {
+        "actual": null,
+        "espn_id": 4047365,
+        "injury_status": "DAY_TO_DAY",
+        "name": "Josh Jacobs",
+        "position": "RB",
+        "projected": 0.0,
+        "slot_id": 20
+      },
+      {
+        "actual": null,
+        "espn_id": 4361050,
+        "injury_status": "QUESTIONABLE",
+        "name": "Isaiah Likely",
+        "position": "TE",
+        "projected": 12.8657274,
+        "slot_id": 20
+      },
+      {
+        "actual": null,
+        "espn_id": 4880281,
+        "injury_status": "INJURY_RESERVE",
+        "name": "Jordyn Tyson",
+        "position": "WR",
+        "projected": 0.0,
+        "slot_id": 21
+      },
+      {
+        "actual": null,
+        "espn_id": -16016,
+        "injury_status": null,
+        "name": "Vikings D/ST",
+        "position": "D/ST",
+        "projected": 9.5655838,
+        "slot_id": 16
+      },
+      {
+        "actual": null,
+        "espn_id": 4360234,
+        "injury_status": "ACTIVE",
+        "name": "Evan McPherson",
+        "position": "K",
+        "projected": 10.35095459,
+        "slot_id": 20
+      },
+      {
+        "actual": null,
+        "espn_id": 4871023,
+        "injury_status": "ACTIVE",
+        "name": "Carnell Tate",
+        "position": "WR",
+        "projected": 13.52547683,
+        "slot_id": 20
+      },
+      {
+        "actual": null,
+        "espn_id": 4685512,
+        "injury_status": "INJURY_RESERVE",
+        "name": "Jadarian Price",
+        "position": "RB",
+        "projected": 0.0,
+        "slot_id": 21
+      },
+      {
+        "actual": null,
+        "espn_id": 4431545,
+        "injury_status": "ACTIVE",
+        "name": "Will Shipley",
+        "position": "RB",
+        "projected": 10.2498615,
+        "slot_id": 20
+      },
+      {
+        "actual": null,
+        "espn_id": 4567104,
+        "injury_status": "ACTIVE",
+        "name": "Will Reichard",
+        "position": "K",
+        "projected": 11.58884688,
+        "slot_id": 17
+      }
+    ],
+    "6": [
+      {
+        "actual": null,
+        "espn_id": 4429795,
+        "injury_status": "ACTIVE",
+        "name": "Jahmyr Gibbs",
+        "position": "RB",
+        "projected": 27.04782192,
+        "slot_id": 2
+      },
+      {
+        "actual": null,
+        "espn_id": 4426502,
+        "injury_status": "ACTIVE",
+        "name": "Drake London",
+        "position": "WR",
+        "projected": 15.98472793,
+        "slot_id": 4
+      },
+      {
+        "actual": null,
+        "espn_id": 3918298,
+        "injury_status": "ACTIVE",
+        "name": "Josh Allen",
+        "position": "QB",
+        "projected": 19.93470463,
+        "slot_id": 0
+      },
+      {
+        "actual": null,
+        "espn_id": 4241478,
+        "injury_status": "QUESTIONABLE",
+        "name": "DeVonta Smith",
+        "position": "WR",
+        "projected": 0.0,
+        "slot_id": 21
+      },
+      {
+        "actual": null,
+        "espn_id": 4426354,
+        "injury_status": "ACTIVE",
+        "name": "George Pickens",
+        "position": "WR",
+        "projected": 13.23011769,
+        "slot_id": 4
+      },
+      {
+        "actual": null,
+        "espn_id": 4035538,
+        "injury_status": "ACTIVE",
+        "name": "David Montgomery",
+        "position": "RB",
+        "projected": 11.89934655,
+        "slot_id": 20
+      },
+      {
+        "actual": null,
+        "espn_id": 3121422,
+        "injury_status": "QUESTIONABLE",
+        "name": "Terry McLaurin",
+        "position": "WR",
+        "projected": 13.1863256,
+        "slot_id": 20
+      },
+      {
+        "actual": null,
+        "espn_id": 3915416,
+        "injury_status": "QUESTIONABLE",
+        "name": "DJ Moore",
+        "position": "WR",
+        "projected": 12.61330254,
+        "slot_id": 23
+      },
+      {
+        "actual": null,
+        "espn_id": 4569173,
+        "injury_status": "QUESTIONABLE",
+        "name": "Rhamondre Stevenson",
+        "position": "RB",
+        "projected": 13.29674915,
+        "slot_id": 20
+      },
+      {
+        "actual": null,
+        "espn_id": 3916148,
+        "injury_status": "QUESTIONABLE",
+        "name": "Tony Pollard",
+        "position": "RB",
+        "projected": 13.03803696,
+        "slot_id": 20
+      },
+      {
+        "actual": null,
+        "espn_id": 15847,
+        "injury_status": "ACTIVE",
+        "name": "Travis Kelce",
+        "position": "TE",
+        "projected": 0.0,
+        "slot_id": 6
+      },
+      {
+        "actual": null,
+        "espn_id": 2473037,
+        "injury_status": "ACTIVE",
+        "name": "Jason Myers",
+        "position": "K",
+        "projected": 10.60709842,
+        "slot_id": 17
+      },
+      {
+        "actual": null,
+        "espn_id": -16023,
+        "injury_status": null,
+        "name": "Steelers D/ST",
+        "position": "D/ST",
+        "projected": 9.63116652,
+        "slot_id": 16
+      },
+      {
+        "actual": null,
+        "espn_id": 3042519,
+        "injury_status": "ACTIVE",
+        "name": "Aaron Jones Sr.",
+        "position": "RB",
+        "projected": 17.84891393,
+        "slot_id": 2
+      },
+      {
+        "actual": null,
+        "espn_id": 4686658,
+        "injury_status": "ACTIVE",
+        "name": "Mike Washington Jr.",
+        "position": "RB",
+        "projected": 4.89358512,
+        "slot_id": 20
+      },
+      {
+        "actual": null,
+        "espn_id": 4036133,
+        "injury_status": "ACTIVE",
+        "name": "T.J. Hockenson",
+        "position": "TE",
+        "projected": 10.35541297,
+        "slot_id": 20
+      },
+      {
+        "actual": null,
+        "espn_id": 4361432,
+        "injury_status": "ACTIVE",
+        "name": "Romeo Doubs",
+        "position": "WR",
+        "projected": 12.20121269,
+        "slot_id": 20
+      }
+    ],
+    "7": [
+      {
+        "actual": null,
+        "espn_id": 4362628,
+        "injury_status": "QUESTIONABLE",
+        "name": "Ja'Marr Chase",
+        "position": "WR",
+        "projected": 21.83283623,
+        "slot_id": 20
+      },
+      {
+        "actual": null,
+        "espn_id": 4262921,
+        "injury_status": "QUESTIONABLE",
+        "name": "Justin Jefferson",
+        "position": "WR",
+        "projected": 18.49997054,
+        "slot_id": 4
+      },
+      {
+        "actual": null,
+        "espn_id": 3043078,
+        "injury_status": "ACTIVE",
+        "name": "Derrick Henry",
+        "position": "RB",
+        "projected": 16.81215572,
+        "slot_id": 2
+      },
+      {
+        "actual": null,
+        "espn_id": 4427366,
+        "injury_status": "DOUBTFUL",
+        "name": "Breece Hall",
+        "position": "RB",
+        "projected": 0.0,
+        "slot_id": 20
+      },
+      {
+        "actual": null,
+        "espn_id": 4239996,
+        "injury_status": "INJURY_RESERVE",
+        "name": "Travis Etienne Jr.",
+        "position": "RB",
+        "projected": 0.0,
+        "slot_id": 21
+      },
+      {
+        "actual": null,
+        "espn_id": 4567750,
+        "injury_status": "ACTIVE",
+        "name": "Emeka Egbuka",
+        "position": "WR",
+        "projected": 9.76987024,
+        "slot_id": 20
+      },
+      {
+        "actual": null,
+        "espn_id": 4685702,
+        "injury_status": "ACTIVE",
+        "name": "Quinshon Judkins",
+        "position": "RB",
+        "projected": 14.64980386,
+        "slot_id": 2
+      },
+      {
+        "actual": null,
+        "espn_id": 2577417,
+        "injury_status": "ACTIVE",
+        "name": "Dak Prescott",
+        "position": "QB",
+        "projected": 17.78361021,
+        "slot_id": 0
+      },
+      {
+        "actual": null,
+        "espn_id": 3040151,
+        "injury_status": "ACTIVE",
+        "name": "George Kittle",
+        "position": "TE",
+        "projected": 13.67973907,
+        "slot_id": 6
+      },
+      {
+        "actual": null,
+        "espn_id": -16033,
+        "injury_status": null,
+        "name": "Ravens D/ST",
+        "position": "D/ST",
+        "projected": 6.19958413,
+        "slot_id": 16
+      },
+      {
+        "actual": null,
+        "espn_id": 3929645,
+        "injury_status": "ACTIVE",
+        "name": "Juwan Johnson",
+        "position": "TE",
+        "projected": 10.07419319,
+        "slot_id": 23
+      },
+      {
+        "actual": null,
+        "espn_id": 3126486,
+        "injury_status": "ACTIVE",
+        "name": "Deebo Samuel Sr.",
+        "position": "WR",
+        "projected": 11.10490362,
+        "slot_id": 4
+      },
+      {
+        "actual": null,
+        "espn_id": 4360689,
+        "injury_status": "QUESTIONABLE",
+        "name": "Tyler Shough",
+        "position": "QB",
+        "projected": 16.52114216,
+        "slot_id": 20
+      },
+      {
+        "actual": null,
+        "espn_id": 4569603,
+        "injury_status": "ACTIVE",
+        "name": "Malik Washington",
+        "position": "WR",
+        "projected": 11.10016512,
+        "slot_id": 20
+      },
+      {
+        "actual": null,
+        "espn_id": 3054850,
+        "injury_status": "QUESTIONABLE",
+        "name": "Alvin Kamara",
+        "position": "RB",
+        "projected": 11.18485827,
+        "slot_id": 20
+      },
+      {
+        "actual": null,
+        "espn_id": 4571557,
+        "injury_status": "ACTIVE",
+        "name": "Spencer Shrader",
+        "position": "K",
+        "projected": 10.82106027,
+        "slot_id": 17
+      },
+      {
+        "actual": null,
+        "espn_id": 3116406,
+        "injury_status": "OUT",
+        "name": "Tyreek Hill",
+        "position": "WR",
+        "projected": null,
+        "slot_id": 20
+      }
+    ],
+    "8": [
+      {
+        "actual": null,
+        "espn_id": 4430878,
+        "injury_status": "ACTIVE",
+        "name": "Jaxon Smith-Njigba",
+        "position": "WR",
+        "projected": 20.47844278,
+        "slot_id": 4
+      },
+      {
+        "actual": null,
+        "espn_id": 3929630,
+        "injury_status": "QUESTIONABLE",
+        "name": "Saquon Barkley",
+        "position": "RB",
+        "projected": 0.0,
+        "slot_id": 20
+      },
+      {
+        "actual": null,
+        "espn_id": 4432665,
+        "injury_status": "QUESTIONABLE",
+        "name": "Brock Bowers",
+        "position": "TE",
+        "projected": 16.28513675,
+        "slot_id": 6
+      },
+      {
+        "actual": null,
+        "espn_id": 4890973,
+        "injury_status": "ACTIVE",
+        "name": "Ashton Jeanty",
+        "position": "RB",
+        "projected": 17.86381353,
+        "slot_id": 2
+      },
+      {
+        "actual": null,
+        "espn_id": 3916387,
+        "injury_status": "QUESTIONABLE",
+        "name": "Lamar Jackson",
+        "position": "QB",
+        "projected": 0.0,
+        "slot_id": 0
+      },
+      {
+        "actual": null,
+        "espn_id": 4426388,
+        "injury_status": "ACTIVE",
+        "name": "Jameson Williams",
+        "position": "WR",
+        "projected": 10.9494123,
+        "slot_id": 4
+      },
+      {
+        "actual": null,
+        "espn_id": 4882093,
+        "injury_status": "ACTIVE",
+        "name": "Bhayshul Tuten",
+        "position": "RB",
+        "projected": 13.96375043,
+        "slot_id": 20
+      },
+      {
+        "actual": null,
+        "espn_id": 4426348,
+        "injury_status": "ACTIVE",
+        "name": "Jayden Daniels",
+        "position": "QB",
+        "projected": 20.51911543,
+        "slot_id": 20
+      },
+      {
+        "actual": null,
+        "espn_id": 4596448,
+        "injury_status": "ACTIVE",
+        "name": "Bucky Irving",
+        "position": "RB",
+        "projected": 15.25754473,
+        "slot_id": 23
+      },
+      {
+        "actual": null,
+        "espn_id": 4360761,
+        "injury_status": "ACTIVE",
+        "name": "Michael Wilson",
+        "position": "WR",
+        "projected": 16.78332346,
+        "slot_id": 20
+      },
+      {
+        "actual": null,
+        "espn_id": 4362081,
+        "injury_status": "ACTIVE",
+        "name": "Cameron Dicker",
+        "position": "K",
+        "projected": 10.83917603,
+        "slot_id": 17
+      },
+      {
+        "actual": null,
+        "espn_id": -16026,
+        "injury_status": null,
+        "name": "Seahawks D/ST",
+        "position": "D/ST",
+        "projected": 7.17569516,
+        "slot_id": 16
+      },
+      {
+        "actual": null,
+        "espn_id": 2976212,
+        "injury_status": "QUESTIONABLE",
+        "name": "Stefon Diggs",
+        "position": "WR",
+        "projected": 10.75822358,
+        "slot_id": 20
+      },
+      {
+        "actual": null,
+        "espn_id": 4569587,
+        "injury_status": "ACTIVE",
+        "name": "Wan'Dale Robinson",
+        "position": "WR",
+        "projected": 8.99284671,
+        "slot_id": 20
+      },
+      {
+        "actual": null,
+        "espn_id": 4241416,
+        "injury_status": "ACTIVE",
+        "name": "Chuba Hubbard",
+        "position": "RB",
+        "projected": 0.0,
+        "slot_id": 2
+      },
+      {
+        "actual": null,
+        "espn_id": 4385690,
+        "injury_status": "ACTIVE",
+        "name": "Dalton Kincaid",
+        "position": "TE",
+        "projected": 8.84784393,
+        "slot_id": 20
+      }
+    ],
+    "9": [
+      {
+        "actual": null,
+        "espn_id": 4242335,
+        "injury_status": "ACTIVE",
+        "name": "Jonathan Taylor",
+        "position": "RB",
+        "projected": 18.99413868,
+        "slot_id": 2
+      },
+      {
+        "actual": null,
+        "espn_id": 4362238,
+        "injury_status": "ACTIVE",
+        "name": "Chase Brown",
+        "position": "RB",
+        "projected": 17.48984972,
+        "slot_id": 2
+      },
+      {
+        "actual": null,
+        "espn_id": 4361370,
+        "injury_status": "ACTIVE",
+        "name": "Chris Olave",
+        "position": "WR",
+        "projected": 16.5355153,
+        "slot_id": 4
+      },
+      {
+        "actual": null,
+        "espn_id": 4431459,
+        "injury_status": "ACTIVE",
+        "name": "Tyler Warren",
+        "position": "TE",
+        "projected": 11.84824687,
+        "slot_id": 6
+      },
+      {
+        "actual": null,
+        "espn_id": 4612826,
+        "injury_status": "QUESTIONABLE",
+        "name": "Ladd McConkey",
+        "position": "WR",
+        "projected": 10.51265162,
+        "slot_id": 20
+      },
+      {
+        "actual": null,
+        "espn_id": 4431611,
+        "injury_status": "OUT",
+        "name": "Caleb Williams",
+        "position": "QB",
+        "projected": 0.0,
+        "slot_id": 21
+      },
+      {
+        "actual": null,
+        "espn_id": 4360310,
+        "injury_status": "ACTIVE",
+        "name": "Trevor Lawrence",
+        "position": "QB",
+        "projected": 19.04973178,
+        "slot_id": 0
+      },
+      {
+        "actual": null,
+        "espn_id": 3953687,
+        "injury_status": "ACTIVE",
+        "name": "Brandon Aubrey",
+        "position": "K",
+        "projected": 13.07357059,
+        "slot_id": 17
+      },
+      {
+        "actual": null,
+        "espn_id": 4426385,
+        "injury_status": "OUT",
+        "name": "Zach Charbonnet",
+        "position": "RB",
+        "projected": 0.0,
+        "slot_id": 21
+      },
+      {
+        "actual": null,
+        "espn_id": 4047650,
+        "injury_status": "ACTIVE",
+        "name": "DK Metcalf",
+        "position": "WR",
+        "projected": 12.01590632,
+        "slot_id": 23
+      },
+      {
+        "actual": null,
+        "espn_id": -16012,
+        "injury_status": null,
+        "name": "Chiefs D/ST",
+        "position": "D/ST",
+        "projected": 0.0,
+        "slot_id": 20
+      },
+      {
+        "actual": null,
+        "espn_id": -16003,
+        "injury_status": null,
+        "name": "Bears D/ST",
+        "position": "D/ST",
+        "projected": 8.21897085,
+        "slot_id": 16
+      },
+      {
+        "actual": null,
+        "espn_id": 4429205,
+        "injury_status": "QUESTIONABLE",
+        "name": "Jordan Addison",
+        "position": "WR",
+        "projected": 11.34393493,
+        "slot_id": 4
+      },
+      {
+        "actual": null,
+        "espn_id": 4428850,
+        "injury_status": "ACTIVE",
+        "name": "Dontayvion Wicks",
+        "position": "WR",
+        "projected": 10.08215212,
+        "slot_id": 20
+      },
+      {
+        "actual": null,
+        "espn_id": 4832800,
+        "injury_status": "ACTIVE",
+        "name": "Denzel Boston",
+        "position": "WR",
+        "projected": 11.92083242,
+        "slot_id": 20
+      },
+      {
+        "actual": null,
+        "espn_id": 4568490,
+        "injury_status": "ACTIVE",
+        "name": "RJ Harvey",
+        "position": "RB",
+        "projected": 11.27458451,
+        "slot_id": 20
+      },
+      {
+        "actual": null,
+        "espn_id": 4373626,
+        "injury_status": "ACTIVE",
+        "name": "Tyler Allgeier",
+        "position": "RB",
+        "projected": 8.79523251,
+        "slot_id": 20
+      },
+      {
+        "actual": null,
+        "espn_id": 3116164,
+        "injury_status": "ACTIVE",
+        "name": "Mike Gesicki",
+        "position": "TE",
+        "projected": 6.60245019,
+        "slot_id": 20
+      }
+    ]
+  },
+  "week": 5
+}
