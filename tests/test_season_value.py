@@ -14,7 +14,9 @@ def test_season_average_reads_current_season_projection():
 
 def test_season_average_missing_is_none():
     assert season_average([], 2026) is None
-    assert season_average([{"statSourceId": 1, "statSplitTypeId": 0, "seasonId": 2026}], 2026) is None
+    assert (
+        season_average([{"statSourceId": 1, "statSplitTypeId": 0, "seasonId": 2026}], 2026) is None
+    )
 
 
 def test_refresh_value_keeps_fitted_cv():
