@@ -350,6 +350,9 @@ class WeeklyProjection:
     #: the projection stays hashable. Kept because the market prices yardage, and
     #: swapping ESPN's yardage for the market's is the blend that was measured.
     yards: tuple[tuple[str, float], ...] = ()
+    #: ESPN's current projection of points per game over the season — refreshed
+    #: by ESPN every week, unlike the draft bundle. None when not published.
+    season_average: float | None = None
 
     def yards_for(self, stat: str) -> float | None:
         return dict(self.yards).get(stat)
@@ -388,6 +391,19 @@ def projected_yards(stats: dict) -> tuple[tuple[str, float], ...]:
                 out.append((stat, float(stats[str(key)])))
                 break
     return tuple(out)
+
+
+def season_average(stats: list, season: int) -> float | None:
+    """ESPN's current per-game projection for the season, from its stat blocks."""
+    for block in stats:
+        if (
+            block.get("statSourceId") == PROJECTED_STAT_SOURCE
+            and block.get("statSplitTypeId") == 0
+            and block.get("seasonId") == season
+        ):
+            value = block.get("appliedAverage")
+            return float(value) if value else None
+    return None
 
 
 def fetch_weekly_projections(
@@ -442,5 +458,6 @@ def fetch_weekly_projections(
             points=float(block.get("appliedTotal") or 0.0),
             injury_status=player.get("injuryStatus"),
             yards=projected_yards(block.get("stats") or {}),
+            season_average=season_average(player.get("stats", []), league.year),
         )
     return projections

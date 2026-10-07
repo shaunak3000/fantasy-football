@@ -164,6 +164,24 @@ def _weekly_estimate(projection, model: WeeklyModel) -> tuple[float, float]:
     return mean, sd
 
 
+def refresh_value(mean: float, sd: float, current: float | None) -> tuple[float, float]:
+    """Rest-of-season value on ESPN's current projection, keeping the fitted spread.
+
+    The fitted curves value a player by his *preseason* rank, and nothing updated
+    that rank once the season started: in week 5 of 2026 the simulator still rated
+    Drake Maye at 19.3 a game — above Joe Burrow — while he averaged 11.9, and
+    rated the Lions defence the best on the roster. ESPN republishes its season
+    projection every week, so the level comes from there. The spread keeps the
+    fitted curve's ratio to the level, which is the volatility structure
+    `check_simulator` validated.
+    """
+    if not current or current <= 0:
+        return mean, sd
+    if mean > 0:
+        return current, sd * current / mean
+    return current, max(current * UNFITTED_WEEKLY_CV, 1.0)
+
+
 def build_state(
     league: League,
     settings,
@@ -195,6 +213,8 @@ def build_state(
         mean, sd = _weekly_estimate(projection, weekly_model)
 
         published = weekly_projections.get(espn_id)
+        if published is not None:
+            mean, sd = refresh_value(mean, sd, published.season_average)
         market_delta = 0.0
         if published is not None and published.points > 0:
             # The measured blend: ESPN's points with the market's yardage swapped
