@@ -18,10 +18,12 @@ from fantasy_football.season.weekly_profile import COVER, DEPTH, STARTER, Player
 from fantasy_football.transactions.evaluate import (
     MoveEvaluation,
     SimulationContext,
+    WaiverAdvice,
     _distinct,
     evaluate_move,
     find_trades,
     marginal_gain,
+    rank_waiver_targets,
 )
 
 
@@ -472,3 +474,63 @@ class TestTheyKnowWhoIsInjured:
         with_healthy = perceived_lineup([*roster, healthy], {}, SETTINGS, weeks, 4)
         # Out weeks 4-7 of 4-11: half the span, so worth half as much.
         assert with_injured - base == pytest.approx((with_healthy - base) / 2)
+
+
+class TestSeasonEndingInjuries:
+    """Week 5 of 2026: Achane, out for the season, screened as a +1.6 claim."""
+
+    def _ctx(self, rosters, names, schedule):
+        return SimulationContext(
+            names=names,
+            settings=SETTINGS,
+            schedule=schedule,
+            playoff_teams=2,
+            current_week=3,
+            trials=2000,
+        )
+
+    def test_spread_ignores_a_player_out_for_the_season(self):
+        rosters, names, schedule = swap_league()
+        ctx = self._ctx(rosters, names, schedule)
+        star = P("Star", "RB", 30.0, sd=20.0, return_week=40)
+        assert ctx.strength([*rosters[1], star]) == ctx.strength(rosters[1])
+
+    def test_waiver_screen_values_what_he_can_actually_score(self):
+        rosters, names, schedule = swap_league()
+        ctx = self._ctx(rosters, names, schedule)
+        injured = P("Star", "RB", 30.0, return_week=40)
+        healthy = P("Plodder", "RB", 10.0)
+        advice = rank_waiver_targets(
+            1,
+            rosters,
+            names,
+            SETTINGS,
+            schedule,
+            2,
+            free_agents=[injured, healthy],
+            droppable=[rosters[1][2]],
+            context=ctx,
+            top=2,
+        )
+        gains = {a.move.description.split(" / ")[0]: a.points_gain for a in advice}
+        assert gains["add Star"] <= 0.0
+        assert gains["add Plodder"] > 0.0
+
+
+class TestVerdict:
+    def _move(self, delta, stderr=0.1):
+        return MoveEvaluation(
+            description="add X / drop Y",
+            title_before=0.20,
+            title_after=0.20 + delta,
+            weekly_points_change=1.0,
+            title_stderr=stderr,
+        )
+
+    def test_a_clear_loss_is_not_called_noise(self):
+        assert (
+            WaiverAdvice(self._move(-0.01, 0.002), 1.0, False).verdict == "lowers title odds — skip"
+        )
+
+    def test_noise_is_still_noise(self):
+        assert "noise floor" in WaiverAdvice(self._move(-0.0005, 0.001), 1.0, False).verdict

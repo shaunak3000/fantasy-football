@@ -127,15 +127,7 @@ class SimulationContext:
         season is not, and counting him would overstate a team in exactly the
         games that decide the title.
         """
-        first = self.first_playoff_week
-        if first is None:
-            return self.strength(roster)[0]
-        healthy = [
-            p for p in roster if getattr(p, "return_week", None) is None or p.return_week <= first
-        ]
-        if len(healthy) == len(roster):
-            return self.strength(roster)[0]
-        return self.points(healthy)
+        return self.strength(roster)[0]
 
     def season_points(self, roster: list) -> float:
         """Total points over the remaining season, byes included.
@@ -149,12 +141,27 @@ class SimulationContext:
             return float(sum(weekly))
         return self.points(roster) * max(len(self.weeks), 1)
 
+    def healthy(self, roster: list) -> list:
+        """The roster without anyone out until after the bracket starts."""
+        first = self.first_playoff_week
+        if first is None:
+            return roster
+        return [
+            p for p in roster if getattr(p, "return_week", None) is None or p.return_week <= first
+        ]
+
     def strength(self, roster: list) -> tuple[float, float]:
-        """Weekly mean and spread of the best lineup this roster can start."""
-        key = tuple(sorted(map(str, (_identity(p) for p in roster))))
+        """Weekly mean and spread of the best lineup this roster can start.
+
+        Players out for the season are left out: in week 5 of 2026 De'Von
+        Achane, on season-ending IR, still screened as a +1.6 pts/week claim and
+        widened the simulated spread of any roster holding him.
+        """
+        healthy = self.healthy(roster)
+        key = self._key(healthy)
         cached = self._strengths.get(key)
         if cached is None:
-            lineup = optimize(roster, self.settings)
+            lineup = optimize(healthy, self.settings)
             cached = (lineup.mean, lineup.sd)
             self._strengths[key] = cached
         return cached
@@ -457,12 +464,14 @@ def evaluate_move(
         title_before=title_before,
         title_after=title_before + delta,
         title_stderr=stderr,
-        weekly_points_change=after_mean - before_mean,
+        # Per remaining week with byes and injuries counted, where the profile
+        # exists; a season-ending add is worth nothing however good he is healthy.
+        weekly_points_change=_per_week(weekly_delta, after_mean - before_mean),
         counterparty_id=counterparty_id,
         counterparty_before=counterparty_before,
         counterparty_after=counterparty_before + counterparty_delta,
         counterparty_stderr=counterparty_stderr,
-        counterparty_weekly_points_change=counterparty_change,
+        counterparty_weekly_points_change=_per_week(counterparty_weekly_delta, counterparty_change),
         weeks=weeks,
         weekly_delta=weekly_delta,
         counterparty_weekly_delta=counterparty_weekly_delta,
@@ -790,6 +799,10 @@ def _distinct(moves: list[MoveEvaluation]) -> list[MoveEvaluation]:
     return sorted(kept.values(), key=lambda m: -m.title_delta)
 
 
+def _per_week(weekly_delta: tuple[float, ...], fallback: float) -> float:
+    return float(sum(weekly_delta)) / len(weekly_delta) if weekly_delta else fallback
+
+
 @dataclass(frozen=True)
 class WaiverAdvice:
     """A ranked claim, plus whether it justifies spending waiver priority."""
@@ -802,6 +815,8 @@ class WaiverAdvice:
     def verdict(self) -> str:
         if self.burn_priority:
             return "worth the claim"
+        if self.move.title_delta < -self.move.title_stderr:
+            return "lowers title odds — skip"
         if self.points_gain <= 0:
             return "bench depth only — does not start, hold priority"
         return "below the noise floor — hold priority"
@@ -855,10 +870,14 @@ def rank_waiver_targets(
     if worst is None:
         return []
 
+    # Points per remaining week with byes and injuries counted, so a player who
+    # cannot play is worth what he will score, not what he would at full health.
+    weeks = max(len(context.weeks), 1) if context.profile(my_roster) else 1
+    before = context.season_points(my_roster) / weeks
     screened = []
     for candidate in free_agents[:top]:
         updated = apply_move(rosters, my_team_id, [candidate], [worst], None)
-        gain = context.strength(updated[my_team_id])[0] - context.strength(my_roster)[0]
+        gain = context.season_points(updated[my_team_id]) / weeks - before
         screened.append((gain, candidate))
     screened.sort(key=lambda row: -row[0])
 
