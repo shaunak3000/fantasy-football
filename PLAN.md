@@ -209,6 +209,8 @@ Three properties of this format drive the modeling and are easy to get wrong:
 
       The first backfill died 500 ladders in on "connection reset by peer" because only rate limits were retried; dropped connections and 5xx responses now back off and retry too.
 
+- [x] 14. **Three valuation fixes (2026-10-07).** (a) Rest-of-season values now come from ESPN's weekly-refreshed season projection (`appliedAverage`, `data/espn.season_average`), not the preseason draft bundle; the fitted CV is kept for spread (`league_state.refresh_value`). The bundle had Maye at 19.3/wk above Burrow and the Lions D/ST as our best defence; title odds moved 23.7% -> 20.7% on the fix. (b) The matchup line banks points already scored and locks players whose games have kicked off, for both sides, and optimizes only the open slots (`lineup/live.py`); verified against week 4, banked equals actual for all 8 teams. (c) Waiver and trade pts/week are bye/IR-aware, players out past the playoffs drop out of the strength/spread calc, and a significant title-odds loss is labelled "lowers title odds — skip" rather than noise.
+
 ## Validation
 
 - The scoring engine reproduces 2025 ESPN box scores exactly before any projection is trusted (step 5 is a hard gate on steps 6–11).
