@@ -16,6 +16,8 @@ plays out thirteen weeks and must not assume they all look like this one.
 from __future__ import annotations
 
 import sys
+import time
+from math import sqrt
 
 from espn_api.football import League
 
@@ -28,7 +30,8 @@ from .data.kalshi import KalshiClient
 from .data.snapshots import capture_and_save, load_season, points_per_game, weeks_awaiting_results
 from .draft.cache import load_bundle
 from .draft.live import my_team_id
-from .lineup.optimizer import best_lineup_against, optimize
+from .lineup.live import Kickoff, bank, open_settings, unlocked
+from .lineup.optimizer import Lineup, best_lineup_against, optimize
 from .projections.history import training_table
 from .projections.market import (
     describe_offsets,
@@ -67,27 +70,63 @@ SIM_TRIALS = DEFAULT_TRIALS
 PROJECTION_MEAN_UNCERTAINTY = 3.7
 
 
-def _lineup_section(state, my_id, settings, week, returning=None) -> list:
+def _kickoffs(league, week) -> dict[int, Kickoff]:
+    """Every rostered player's game this week: points so far and kickoff time."""
+    games: dict[int, Kickoff] = {}
+    for box in league.box_scores(week):
+        for player in [*box.home_lineup, *box.away_lineup]:
+            when = getattr(player, "game_date", None)
+            if when is not None:
+                games[player.playerId] = Kickoff(float(player.points or 0.0), when.timestamp())
+    return games
+
+
+def _lineup_section(state, my_id, settings, week, returning=None, kickoffs=None, now=None) -> list:
     """Print the start/sit advice and return the bench, for the waiver screen."""
     roster = state.rosters[my_id]
     week_roster = this_week(roster)
+    now = time.time() if now is None else now
+
+    # Locked players are out of the decision and their points are in the books,
+    # for both sides; only the open slots are optimized.
+    mine = bank(week_roster, kickoffs or {}, now)
+    my_settings = open_settings(settings, mine)
+    candidates = unlocked(week_roster, mine)
+    any_open = any(my_settings.starting_slots.values())
 
     opponent_id = (state.schedule.get(my_id) or [None])[0]
     opponent_roster = state.rosters.get(opponent_id)
 
     if opponent_roster:
-        opponent_lineup = optimize(this_week(opponent_roster), settings)
-        lineup, win_probability = best_lineup_against(
-            week_roster, settings, opponent_lineup.mean, opponent_lineup.sd
-        )
+        opponent_week = this_week(opponent_roster)
+        theirs = bank(opponent_week, kickoffs or {}, now)
+        opponent_open = optimize(unlocked(opponent_week, theirs), open_settings(settings, theirs))
+        opponent_mean = theirs.mean + opponent_open.mean
+        opponent_sd = sqrt(theirs.variance + opponent_open.sd**2)
+        # Our own banked points shift the bar the open slots have to clear.
+        bar, bar_sd = opponent_mean - mine.mean, sqrt(opponent_sd**2 + mine.variance)
+        if any_open:
+            lineup, win_probability = best_lineup_against(candidates, my_settings, bar, bar_sd)
+        else:
+            lineup = Lineup()
+            win_probability = lineup.win_probability(bar, bar_sd)
+        if mine.locked or theirs.locked:
+            print(
+                f"Banked so far (incl. games in progress): you {mine.mean:.1f}, "
+                f"them {theirs.mean:.1f}"
+            )
         print(
             f"Facing {state.names.get(opponent_id, '?')} "
-            f"(projected {opponent_lineup.mean:.1f}) — win probability {win_probability:.0%}\n"
+            f"(projected {opponent_mean:.1f}, you {mine.mean + lineup.mean:.1f}) "
+            f"— win probability {win_probability:.0%}\n"
         )
     else:
-        lineup = optimize(week_roster, settings)
+        lineup = optimize(candidates, my_settings) if any_open else Lineup()
         print("No opponent found for this week; maximizing expected points.\n")
 
+    for player in week_roster:
+        if player.espn_id in mine.locked and player.started:
+            print(f"  LOCKED     {player.player:<24} (game started)")
     for slot, players in lineup.starters.items():
         for player in players:
             print(f"  {slot:<10} {player.player:<24} {player.mean:>6.1f} +/-{player.sd:>5.1f}")
@@ -96,8 +135,8 @@ def _lineup_section(state, my_id, settings, week, returning=None) -> list:
     # an absent slot is a real signal: nobody on the roster can fill it.
     unfilled = [
         slot
-        for slot in settings.starting_slots
-        if settings.starting_slots[slot] > len(lineup.starters.get(slot, []))
+        for slot in my_settings.starting_slots
+        if my_settings.starting_slots[slot] > len(lineup.starters.get(slot, []))
     ]
     if unfilled:
         print(f"\n  NOBODY TO START at: {', '.join(unfilled)} — make a claim")
@@ -152,8 +191,13 @@ def _lineup_section(state, my_id, settings, week, returning=None) -> list:
         print(f"  Week {bye_week} byes: {', '.join(names_hit)}{warning}")
 
     chosen = {p.espn_id for p in lineup.players}
-    current = [p for p in week_roster if p.started]
-    bench = [p for p in roster if p.espn_id not in chosen]
+    locked_starters = {p.espn_id for p in week_roster if p.started and p.espn_id in mine.locked}
+    current = [p for p in candidates if p.started]
+    bench = [p for p in roster if p.espn_id not in chosen | locked_starters]
+
+    if not any_open:
+        print("\n  Every starting slot is locked — nothing left to change this week.")
+        return bench
 
     if not lineup.players:
         # An empty roster produces an empty lineup and no changes, which must
@@ -335,7 +379,13 @@ def main(argv: list[str]) -> int:
     )
 
     print("\n## Start these\n")
-    bench = _lineup_section(state, my_id, settings, week, returning)
+    # A failed box-score read falls back to the pre-week view: nothing locked.
+    try:
+        kickoffs = _kickoffs(league, week)
+    except Exception as exc:  # noqa: BLE001 - live scores are a refinement, not a requirement
+        print(f"  (live scores unavailable: {type(exc).__name__} — treating nothing as locked)")
+        kickoffs = {}
+    bench = _lineup_section(state, my_id, settings, week, returning, kickoffs)
 
     print("\n## Waiver targets\n")
     print("_Advisory — priced in title probability, not yet validated against history._")
