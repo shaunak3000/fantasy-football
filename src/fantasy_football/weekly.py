@@ -381,11 +381,11 @@ def main(argv: list[str]) -> int:
     print("\n## Start these\n")
     # A failed box-score read falls back to the pre-week view: nothing locked.
     try:
-        kickoffs = _kickoffs(league, week)
+        live_games = _kickoffs(league, week)
     except Exception as exc:  # noqa: BLE001 - live scores are a refinement, not a requirement
         print(f"  (live scores unavailable: {type(exc).__name__} — treating nothing as locked)")
-        kickoffs = {}
-    bench = _lineup_section(state, my_id, settings, week, returning, kickoffs)
+        live_games = {}
+    bench = _lineup_section(state, my_id, settings, week, returning, live_games)
 
     print("\n## Waiver targets\n")
     print("_Advisory — priced in title probability, not yet validated against history._")

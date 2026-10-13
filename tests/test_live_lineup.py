@@ -85,3 +85,12 @@ def test_optimizer_only_fills_open_slots_with_unlocked_players():
     assert settings.starting_slots["RB"] == 1
     lineup = optimize(unlocked(roster, banked), settings)
     assert [p.espn_id for p in lineup.players] == [7]
+
+
+def test_weekly_main_does_not_shadow_the_schedule_helper():
+    # Week 5 of 2026: a local named `kickoffs` in main() shadowed the imported
+    # schedule function, the market block hit UnboundLocalError, and the Kalshi
+    # blend silently fell back to ESPN-only for days.
+    from fantasy_football import weekly
+
+    assert "kickoffs" not in weekly.main.__code__.co_varnames
