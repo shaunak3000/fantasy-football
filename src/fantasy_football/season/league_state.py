@@ -182,6 +182,36 @@ def refresh_value(mean: float, sd: float, current: float | None) -> tuple[float,
     return current, max(current * UNFITTED_WEEKLY_CV, 1.0)
 
 
+#: How much of a kicker's projected edge over the typical kicker survives. Over
+#: 2021-2025, a kicker's first-half points per game predicted his second half
+#: with a slope of 0.22 (correlation 0.18; 139 kicker-seasons): the top quarter
+#: at midseason went from 10.2 to 8.3 a game against a league average of 7.9.
+#: Taken at face value, ESPN's 13.7 for Dominic Zvada against 10.6 for Cam Little
+#: priced a waiver swap at +4% title odds in week 7 of 2026, when the two had
+#: averaged 11.5 and 11.0. The spread is left alone — the week is no less noisy.
+KICKER_PERSISTENCE = 0.22
+
+
+def kicker_anchor(weekly_projections: dict) -> float | None:
+    """The typical kicker's season projection: the median of those ESPN publishes."""
+    values = sorted(
+        p.season_average
+        for p in weekly_projections.values()
+        if p.position == "K" and p.season_average and p.season_average > 0
+    )
+    if not values:
+        return None
+    mid = len(values) // 2
+    return values[mid] if len(values) % 2 else (values[mid - 1] + values[mid]) / 2
+
+
+def shrink_toward(value: float, anchor: float | None, keep: float) -> float:
+    """Keep only `keep` of the distance between `value` and `anchor`."""
+    if anchor is None:
+        return value
+    return anchor + keep * (value - anchor)
+
+
 def build_state(
     league: League,
     settings,
@@ -205,6 +235,7 @@ def build_state(
     return_weeks = return_weeks or {}
     weekly_adjustments = weekly_adjustments or {}
     weekly_projections = weekly_projections or {}
+    kicker_typical = kicker_anchor(weekly_projections)
 
     def to_roster_player(espn_id, name, position, slot_id=UNKNOWN_SLOT_ID) -> RosterPlayer | None:
         projection = by_id.get(espn_id)
@@ -215,6 +246,8 @@ def build_state(
         published = weekly_projections.get(espn_id)
         if published is not None:
             mean, sd = refresh_value(mean, sd, published.season_average)
+        if position == "K":
+            mean = shrink_toward(mean, kicker_typical, KICKER_PERSISTENCE)
         market_delta = 0.0
         if published is not None and published.points > 0:
             # The measured blend: ESPN's points with the market's yardage swapped
