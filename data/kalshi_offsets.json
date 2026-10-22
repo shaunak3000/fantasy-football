@@ -1,19 +1,19 @@
 {
-  "_note": "check_kalshi 2026, weeks 1-5, n=1088",
+  "_note": "check_kalshi 2026, weeks 1-6, n=1276",
   "season": 2026,
-  "through_week": 5,
+  "through_week": 6,
   "offsets": {
-    "passing": -14.76,
-    "rushing": -6.09,
-    "receiving": -5.48
+    "passing": -13.84,
+    "rushing": -6.17,
+    "receiving": -5.3
   },
   "summary": {
-    "n": 925,
-    "espn_mae": 5.729,
-    "blend_mae": 5.667,
-    "diff": -0.062,
-    "lo": -0.103,
-    "hi": -0.02,
+    "n": 1085,
+    "espn_mae": 5.627,
+    "blend_mae": 5.574,
+    "diff": -0.053,
+    "lo": -0.091,
+    "hi": -0.014,
     "verdict": "the blend is better"
   }
 }
