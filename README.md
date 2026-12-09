@@ -24,8 +24,8 @@ cp .env.example ~/Dropbox/secrets/fantasy-football.env   # then fill it in
 uv run python -m fantasy_football.live_draft prepare   # the morning of
 uv run python -m fantasy_football.live_draft plan      # shape of every possible slot
 uv run python -m fantasy_football.live_draft plan 5    # detail once your slot is drawn
-uv run python -m fantasy_football.live_draft watch     # during: draft in ESPN, this advises
-uv run python -m fantasy_football.live_draft manual    # fallback if the feed dies
+uv run python -m fantasy_football.draft_app           # during: the board in your browser, click each pick
+uv run python -m fantasy_football.live_draft watch     # terminal alternative, reads ESPN's feed
 
 # In season
 uv run python -m fantasy_football.weekly               # lineup, waivers, trades

@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Draft board</title>
+<style>
+  :root {
+    --bg: #f4f5f7; --card: #fff; --ink: #1c2024; --muted: #60646c; --line: #e3e5e8;
+    --navy: #14213d; --go: #1f9d55; --go-soft: #e6f6ec; --warn: #d93d42;
+    --QB: #d93d42; --RB: #1f9d55; --WR: #3358d4; --TE: #e2650c; --K: #8145b5; --DST: #5f6068;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 14px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+         color: var(--ink); background: var(--bg); }
+  button { font: inherit; cursor: pointer; border: 1px solid var(--line); background: #fff;
+           border-radius: 8px; padding: 7px 12px; color: var(--ink); }
+  button:hover { border-color: #b9bcc2; }
+  button.primary { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+  header { background: var(--navy); color: #fff; padding: 12px 20px; display: flex; align-items: center;
+           gap: 18px; position: sticky; top: 0; z-index: 5; }
+  header .title { font-weight: 700; font-size: 16px; letter-spacing: .2px; }
+  header .pick { font-size: 15px; opacity: .9; }
+  .clock { padding: 6px 14px; border-radius: 999px; background: rgba(255,255,255,.12); font-weight: 600; }
+  .clock.mine { background: var(--go); animation: pulse 1.4s ease-in-out infinite; }
+  @keyframes pulse { 50% { box-shadow: 0 0 0 6px rgba(31,157,85,.35); } }
+  header .spacer { flex: 1; }
+  header select, header button { background: rgba(255,255,255,.1); color: #fff; border-color: rgba(255,255,255,.25); }
+  header select { border-radius: 8px; padding: 7px 8px; font: inherit; }
+  header select option { color: var(--ink); }
+
+  .banner { padding: 10px 20px; font-weight: 600; }
+  .banner.notice { background: #fff4d6; color: #7a5200; }
+  .banner.error { background: #fde8e8; color: #9b1c1c; }
+
+  main { display: grid; grid-template-columns: 330px 1fr 280px; gap: 16px; padding: 16px 20px; align-items: start; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+  .card h2 { margin: 0 0 10px; font-size: 12px; text-transform: uppercase; letter-spacing: .8px; color: var(--muted); }
+  .side { display: flex; flex-direction: column; gap: 16px; position: sticky; top: 72px; }
+
+  .take { border-width: 2px; }
+  .take.mine { border-color: var(--go); background: var(--go-soft); }
+  .take .label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .8px; color: var(--muted); }
+  .take.mine .label { color: var(--go); }
+  .take .name { font-size: 26px; font-weight: 750; margin: 6px 0 4px; line-height: 1.15; }
+  .take .meta { color: var(--muted); }
+  .take .why { margin-top: 10px; font-size: 13px; color: var(--muted); }
+  .take .then { margin-top: 10px; padding-top: 10px; border-top: 1px dashed #b7dcc5; font-weight: 600; }
+  .take button { margin-top: 12px; width: 100%; }
+
+  .pos { display: inline-block; min-width: 38px; text-align: center; font-size: 11px; font-weight: 700;
+         color: #fff; border-radius: 6px; padding: 2px 6px; }
+  .pos.QB { background: var(--QB); } .pos.RB { background: var(--RB); } .pos.WR { background: var(--WR); }
+  .pos.TE { background: var(--TE); } .pos.K { background: var(--K); } .pos.DST { background: var(--DST); }
+
+  .lineup .row { display: flex; align-items: center; gap: 10px; padding: 5px 0; border-bottom: 1px solid #f0f1f3; }
+  .lineup .slot { width: 40px; font-size: 11px; font-weight: 700; color: var(--muted); }
+  .lineup .empty { color: #b0b3b9; }
+
+  .controls { display: flex; gap: 10px; align-items: center; margin-bottom: 12px; flex-wrap: wrap; }
+  #search { flex: 1; min-width: 220px; font: inherit; font-size: 16px; padding: 11px 14px; border: 2px solid var(--line);
+            border-radius: 10px; outline: none; }
+  #search:focus { border-color: var(--WR); }
+  .chips button { padding: 6px 10px; border-radius: 999px; }
+  .chips button.on { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .hint { color: var(--muted); margin: 0 0 8px; }
+  .hint b { color: var(--ink); }
+
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: .6px; color: var(--muted);
+       padding: 8px; border-bottom: 1px solid var(--line); position: sticky; top: 60px; background: var(--card); }
+  td { padding: 9px 8px; border-bottom: 1px solid #f0f1f3; }
+  tbody tr { cursor: pointer; }
+  tbody tr:hover { background: #eef2ff; }
+  tbody tr.rec { background: var(--go-soft); }
+  tbody tr.rec td.player::after { content: "  ★ take"; color: var(--go); font-weight: 700; font-size: 12px; }
+  td.player { font-weight: 600; }
+  td.num { color: var(--muted); font-variant-numeric: tabular-nums; }
+  .gone { color: var(--warn); font-weight: 600; }
+  .safe { color: var(--go); }
+
+  .log { max-height: calc(100vh - 110px); overflow: auto; }
+  .log .item { display: grid; grid-template-columns: 34px 1fr; gap: 6px; padding: 6px 0; border-bottom: 1px solid #f0f1f3; }
+  .log .item.mine { background: var(--go-soft); border-radius: 6px; padding: 6px; }
+  .log .n { color: var(--muted); font-variant-numeric: tabular-nums; }
+  .log .who { font-size: 12px; color: var(--muted); }
+
+  #toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--navy); color: #fff;
+           padding: 12px 16px; border-radius: 10px; display: none; gap: 14px; align-items: center;
+           box-shadow: 0 8px 24px rgba(0,0,0,.2); z-index: 10; }
+  #toast button { background: #fff; color: var(--navy); border: none; font-weight: 700; }
+</style>
+</head>
+<body>
+<header>
+  <div class="title">Draft board</div>
+  <div class="pick" id="pick"></div>
+  <div class="clock" id="clock"></div>
+  <div class="spacer"></div>
+  <label>Your slot <select id="slot"></select></label>
+  <button id="undo" title="Ctrl/Cmd+Z">Undo last pick</button>
+  <button id="unlisted" title="Someone took a player who is not in the list">Not on the list</button>
+  <button id="espn" title="Load any picks ESPN has published">Pull from ESPN</button>
+  <button id="reset">Start over</button>
+</header>
+<div id="banners"></div>
+<main>
+  <section class="side">
+    <div class="card take" id="take"></div>
+    <div class="card lineup"><h2>Your lineup</h2><div id="lineup"></div></div>
+  </section>
+  <section class="card">
+    <div class="controls">
+      <input id="search" placeholder="Search: lamb, st brown, texans…" autocomplete="off">
+      <div class="chips" id="chips"></div>
+    </div>
+    <p class="hint" id="hint"></p>
+    <table>
+      <thead><tr><th>#</th><th>Player</th><th>Pos</th><th>Team</th><th>ADP</th><th>Lasts to your pick</th></tr></thead>
+      <tbody id="players"></tbody>
+    </table>
+  </section>
+  <section class="card"><h2>Picks</h2><div class="log" id="log"></div></section>
+</main>
+<div id="toast"><span id="toast-text"></span><button id="toast-undo">Undo</button></div>
+
+<script>
+const POSITIONS = ["ALL", "QB", "RB", "WR", "TE", "K", "D/ST"];
+let S = null, filter = "ALL", toastTimer = null;
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const posClass = p => p === "D/ST" ? "DST" : p;
+const plain = s => s.normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+const teamName = slot => (S.teams[slot] || `Slot ${slot}`);
+
+async function api(action, body) {
+  try {
+    const res = await fetch(action === "state" ? "/api/state" : `/api/${action}`,
+      action === "state" ? {} : {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body || {})});
+    S = await res.json();
+  } catch (e) {
+    S = S || null;
+    showBanner("error", "The draft app is not responding. Restart it: uv run python -m fantasy_football.draft_app (your picks are saved).");
+    return;
+  }
+  render();
+  if (S.error) showBanner("error", S.error);
+  else if (S.message && action !== "state") toast(S.message, action === "pick" || action === "unlisted");
+}
+
+function showBanner(kind, text) {
+  $("banners").innerHTML = `<div class="banner ${kind}">${esc(text)}</div>` +
+    (S && S.notice && kind !== "notice" ? `<div class="banner notice">${esc(S.notice)}</div>` : "");
+}
+
+function toast(text, withUndo) {
+  $("toast-text").textContent = text;
+  $("toast-undo").style.display = withUndo ? "" : "none";
+  $("toast").style.display = "flex";
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => $("toast").style.display = "none", 6000);
+}
+
+function matches(player, tokens) {
+  if (!tokens.length) return true;
+  const words = player.search.split(" ");
+  return tokens.every(t => words.some(w => w.startsWith(t)));
+}
+
+function visiblePlayers() {
+  const tokens = plain($("search").value).split(" ").filter(Boolean);
+  return S.players.filter(p => (filter === "ALL" || p.position === filter) && matches(p, tokens));
+}
+
+function render() {
+  if (!S) return;
+  $("banners").innerHTML = S.notice ? `<div class="banner notice">${esc(S.notice)}</div>` : "";
+  $("pick").textContent = S.complete ? "Draft complete" : `Pick ${S.pick} of ${S.total_picks} · Round ${S.round}`;
+  const clock = $("clock");
+  clock.classList.toggle("mine", S.my_turn);
+  clock.textContent = S.complete ? "Done" : S.my_turn ? "YOUR PICK" :
+    `On the clock: ${teamName(S.on_clock)}` + (S.picks_until_mine ? ` · you in ${S.picks_until_mine}` : "");
+
+  $("slot").innerHTML = Array.from({length: S.team_count}, (_, i) => i + 1)
+    .map(n => `<option value="${n}" ${n === S.my_slot ? "selected" : ""}>${n}${S.teams[n] ? " · " + esc(S.teams[n]) : ""}</option>`).join("");
+
+  const r = S.recommendation, take = $("take");
+  take.classList.toggle("mine", S.my_turn);
+  take.innerHTML = !r ? `<div class="label">Draft complete</div>` : `
+    <div class="label">${S.my_turn ? "Take now" : "If you were picking now"}</div>
+    <div class="name">${esc(r.name)}</div>
+    <div class="meta"><span class="pos ${posClass(r.position)}">${esc(r.position)}</span> ${esc(r.team)}</div>
+    <div class="why">${esc(r.why)}</div>
+    ${r.then ? `<div class="then">Then, with your next pick: ${esc(r.then.name)} (${esc(r.then.position)})</div>` : ""}
+    ${S.my_turn ? `<button class="primary" data-take="${r.id}">Record ${esc(r.name)} as my pick</button>` : ""}`;
+
+  $("lineup").innerHTML = S.lineup.map(s => `
+    <div class="row"><span class="slot">${esc(s.slot)}</span>
+    ${s.name ? `<span class="pos ${posClass(s.position)}">${esc(s.position || "?")}</span> ${esc(s.name)}` : `<span class="empty">empty</span>`}</div>`).join("");
+
+  $("chips").innerHTML = POSITIONS.map(p => `<button class="${p === filter ? "on" : ""}" data-pos="${p}">${p === "ALL" ? "All" : p}</button>`).join("");
+
+  $("hint").innerHTML = S.complete ? "" : S.my_turn
+    ? (S.back_to_back ? "<b>Your turn, twice in a row.</b> Click your first pick, then your second." : "<b>Your turn.</b> Click the player you take.")
+    : `Click the player <b>${esc(teamName(S.on_clock))}</b> just took. Enter picks the top row; Esc clears the search.`;
+
+  renderPlayers();
+
+  $("log").innerHTML = S.log.length ? S.log.map(l => `
+    <div class="item ${l.slot === S.my_slot ? "mine" : ""}"><span class="n">${l.pick}</span>
+    <div>${l.position ? `<span class="pos ${posClass(l.position)}">${esc(l.position)}</span> ` : ""}${esc(l.name)}
+    <div class="who">R${l.round} · ${esc(teamName(l.slot))}</div></div></div>`).join("") : `<p class="hint">No picks yet.</p>`;
+}
+
+function renderPlayers() {
+  const rec = S.recommendation && S.recommendation.id;
+  const rows = visiblePlayers().slice(0, 200);
+  $("players").innerHTML = rows.map(p => {
+    const lasts = p.lasts == null ? "" : p.lasts < 0.5 ? `<span class="gone">${Math.round(p.lasts * 100)}% · likely gone</span>`
+      : `<span class="safe">${Math.round(p.lasts * 100)}%</span>`;
+    return `<tr data-id="${p.id}" class="${p.id === rec ? "rec" : ""}" title="Record ${esc(p.name)}">
+      <td class="num">${p.rank}</td><td class="player">${esc(p.name)}</td>
+      <td><span class="pos ${posClass(p.position)}">${esc(p.position)}${p.position === "D/ST" ? "" : p.pos_rank}</span></td>
+      <td>${esc(p.team)}</td><td class="num">${p.adp ?? ""}</td><td>${lasts}</td></tr>`;
+  }).join("") || `<tr><td colspan="6" class="hint">No available player matches. If they are not on the list, use “Not on the list”.</td></tr>`;
+}
+
+function pick(id) {
+  $("search").value = "";
+  api("pick", {id});
+  $("search").focus();
+}
+
+$("players").addEventListener("click", e => { const tr = e.target.closest("tr[data-id]"); if (tr) pick(Number(tr.dataset.id)); });
+$("take").addEventListener("click", e => { const b = e.target.closest("[data-take]"); if (b) pick(Number(b.dataset.take)); });
+$("chips").addEventListener("click", e => { const b = e.target.closest("[data-pos]"); if (b) { filter = b.dataset.pos; render(); } });
+$("search").addEventListener("input", renderPlayers);
+$("search").addEventListener("keydown", e => {
+  if (e.key === "Escape") { e.target.value = ""; renderPlayers(); }
+  if (e.key === "Enter" && e.target.value.trim()) { const top = visiblePlayers()[0]; if (top) pick(top.id); }
+});
+document.addEventListener("keydown", e => {
+  if ((e.metaKey || e.ctrlKey) && e.key === "z") { e.preventDefault(); api("undo"); }
+  else if (e.key.length === 1 && !e.metaKey && !e.ctrlKey && document.activeElement.tagName !== "INPUT" && document.activeElement.tagName !== "SELECT") $("search").focus();
+});
+$("undo").onclick = () => api("undo");
+$("toast-undo").onclick = () => { $("toast").style.display = "none"; api("undo"); };
+$("unlisted").onclick = () => api("unlisted");
+$("espn").onclick = () => api("espn");
+$("reset").onclick = () => { if (confirm("Clear every recorded pick and start the draft over?")) api("reset"); };
+$("slot").onchange = e => api("slot", {slot: Number(e.target.value)});
+
+api("state");
+$("search").focus();
+</script>
+</body>
+</html>
