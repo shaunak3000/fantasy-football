@@ -143,7 +143,7 @@ class TestAdvisoryOnly:
 
         from fantasy_football.draft.board_view import board_view
         from fantasy_football.draft.model import fit_pick_model
-        from fantasy_football.draft.strategies import best_available_at_need
+        from fantasy_football.draft.strategies import lineup_first
 
         board = [
             player(i, f"P{i}", ["WR", "RB", "TE", "QB"][i % 4], "AAA", i, mean=300.0 - 2.0 * i)
@@ -162,7 +162,7 @@ class TestAdvisoryOnly:
         hostile = {p.espn_id: 200 - p.consensus_overall_rank for p in board}
         rows = board_view(state, board, model, Settings(), adp=hostile)
         recommended = next(r.espn_id for r in rows if r.recommended)
-        assert recommended == best_available_at_need(state, board, Settings(), by_id)
+        assert recommended == lineup_first(state, board, Settings(), by_id)
 
 
 class TestSilentFeedThreshold:

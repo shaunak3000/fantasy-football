@@ -21,7 +21,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from .lineup_value import lineup_points, marginal_value, roster_points
+from .lineup_value import flex_slots, lineup_points, marginal_value, roster_points
 from .recommend import roster_limits
 from .state import DraftState, snake_slot_for_pick
 
@@ -100,6 +100,50 @@ def best_available_at_need(state, projections, settings, by_id):
 
     # Everything left is a lottery ticket; take the one with the highest ceiling.
     return max(eligible, key=lambda p: p.mean + CEILING_WEIGHT * p.sd).espn_id
+
+
+LINEUP_POSITIONS = ("QB", "RB", "WR", "TE")
+
+
+def open_starting_positions(counts, settings) -> set[str]:
+    """Positions that would fill a starting slot nobody on the roster fills yet.
+
+    Kicker and defence are left out on purpose: they are starters, but they are
+    the least valuable picks on the board and still belong at the end.
+    """
+    open_positions: set[str] = set()
+    surplus: dict[str, int] = {}
+    for position in LINEUP_POSITIONS:
+        required = settings.starting_slots.get(position, 0)
+        have = counts.get(position, 0)
+        if have < required:
+            open_positions.add(position)
+        surplus[position] = max(have - required, 0)
+
+    for eligible in flex_slots(settings):
+        filler = next((p for p in eligible if surplus.get(p, 0) > 0), None)
+        if filler is None:
+            open_positions.update(eligible)
+        else:
+            surplus[filler] -= 1
+    return open_positions
+
+
+def lineup_first(state, projections, settings, by_id):
+    """Fill the starting lineup before the bench; after that, best available at need.
+
+    Best available at need only stops a position at its cap, and the caps are
+    loose enough that in 2026, from slot 8, it took five receivers and two
+    quarterbacks before a single running back. Here every pick goes to an open
+    starting slot (QB, RB, WR, TE or flex) until all are filled, still taking the
+    highest-ranked player among them.
+    """
+    taken = state.drafted_set
+    open_positions = open_starting_positions(_counts(state.my_roster, by_id), settings)
+    starters = [p for p in projections if p.espn_id not in taken and p.position in open_positions]
+    if starters:
+        return min(starters, key=lambda p: p.consensus_overall_rank).espn_id
+    return best_available_at_need(state, projections, settings, by_id)
 
 
 def best_vor_at_need(state, projections, settings, by_id):

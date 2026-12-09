@@ -23,7 +23,7 @@ import numpy as np
 
 from ..projections.ensemble import Projection
 from .state import DraftState, snake_slot_for_pick
-from .strategies import best_available_at_need
+from .strategies import lineup_first
 
 DEFAULT_TRIALS = 400
 
@@ -70,7 +70,7 @@ def simulate_draft(
 
     for pick_number in range(1, state.total_picks + 1):
         if snake_slot_for_pick(pick_number, settings.team_count) == my_slot:
-            chosen_id = best_available_at_need(state, projections, settings, by_id)
+            chosen_id = lineup_first(state, projections, settings, by_id)
             if chosen_id is None:
                 break
             state.record_my_pick(chosen_id)

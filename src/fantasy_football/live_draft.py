@@ -37,7 +37,7 @@ from .draft.model import fit_pick_model
 from .draft.recommend import roster_limits
 from .draft.script import DEFAULT_TRIALS, forecast, target_survival
 from .draft.state import DraftState, snake_slot_for_pick
-from .draft.strategies import best_available_at_need
+from .draft.strategies import lineup_first
 from .projections.build import build
 
 SEASON = 2026
@@ -256,7 +256,7 @@ def _print_second_of_pair(state, bundle, settings, by_id, best) -> None:
     )
     ahead.record_my_pick(best.espn_id)
 
-    second_id = best_available_at_need(ahead, bundle.projections.projections, settings, by_id)
+    second_id = lineup_first(ahead, bundle.projections.projections, settings, by_id)
     second = by_id.get(second_id)
     if second is None:
         return

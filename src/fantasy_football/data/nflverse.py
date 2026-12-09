@@ -104,5 +104,11 @@ def load_weekly_stats(
     )
 
 
+def load_schedules(seasons: Sequence[int] | int, refresh: bool = False) -> pl.DataFrame:
+    """Game schedule and results. Cached with the stats so the two agree on which weeks are done."""
+    key = "_".join(str(s) for s in _as_seasons(seasons))
+    return _cached(f"schedules_{key}", lambda: nfl.load_schedules(seasons=seasons), refresh)
+
+
 def _as_seasons(seasons: Sequence[int] | int) -> list[int]:
     return [seasons] if isinstance(seasons, int) else list(seasons)
