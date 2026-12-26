@@ -77,6 +77,8 @@
   tbody tr.rec td.player::after { content: "  ★ take"; color: var(--go); font-weight: 700; font-size: 12px; }
   td.player { font-weight: 600; }
   td.num { color: var(--muted); font-variant-numeric: tabular-nums; }
+  .tag { margin-left: 6px; font-size: 11px; font-weight: 700; color: #9a5b00; background: #fff1d6;
+         border-radius: 6px; padding: 1px 6px; }
   .gone { color: var(--warn); font-weight: 600; }
   .safe { color: var(--go); }
 
@@ -220,7 +222,7 @@ function renderPlayers() {
     const lasts = p.lasts == null ? "" : p.lasts < 0.5 ? `<span class="gone">${Math.round(p.lasts * 100)}% · likely gone</span>`
       : `<span class="safe">${Math.round(p.lasts * 100)}%</span>`;
     return `<tr data-id="${p.id}" class="${p.id === rec ? "rec" : ""}" title="Record ${esc(p.name)}">
-      <td class="num">${p.rank}</td><td class="player">${esc(p.name)}</td>
+      <td class="num">${p.rank}</td><td class="player">${esc(p.name)}${p.lost_season ? `<span class="tag" title="Played under 8 games last season. Such players scored about 1 point a week below their rank, 2011-2025.">missed most of last season</span>` : ""}</td>
       <td><span class="pos ${posClass(p.position)}">${esc(p.position)}${p.position === "D/ST" ? "" : p.pos_rank}</span></td>
       <td>${esc(p.team)}</td><td class="num">${p.adp ?? ""}</td><td>${lasts}</td></tr>`;
   }).join("") || `<tr><td colspan="6" class="hint">No available player matches. If they are not on the list, use “Not on the list”.</td></tr>`;

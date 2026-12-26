@@ -31,7 +31,7 @@ from ..data.espn import fetch_raw_settings, load_settings_snapshot, parse_settin
 from ..draft.cache import load_bundle
 from ..draft.live import DraftFeed, draft_order, my_team_id, slot_for_team
 from ..live_draft import ROUNDS, SEASON
-from .session import DraftSession
+from .session import DraftSession, lost_season_ids
 
 PAGE = Path(__file__).with_name("index.html")
 PORT = 8765
@@ -183,6 +183,10 @@ def main(argv: list[str]) -> int:
     league, settings, teams, slot, notice = _connect(creds, season)
     path = cache_path(f"draft_night_{season}.json")
     session = DraftSession.open(bundle, settings, season, ROUNDS, path, slot, teams)
+    try:
+        session.lost_season = lost_season_ids(season)
+    except Exception as exc:  # noqa: BLE001 - a tag, never worth failing draft night
+        print(f"  lost-season tags unavailable ({exc})")
     app = App(session, league, creds, season, notice)
 
     server = serve(app)

@@ -178,3 +178,10 @@ def test_at_the_turn_nobody_is_flagged_as_likely_gone(tmp_path):
     view = s.view()
     assert view["back_to_back"]
     assert all(p["lasts"] is None for p in view["players"])
+
+
+def test_lost_season_players_are_tagged(tmp_path):
+    s = session(tmp_path)
+    s.lost_season = {5}
+    tagged = {p["id"] for p in s.view()["players"] if p["lost_season"]}
+    assert tagged == {5}

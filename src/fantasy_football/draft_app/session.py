@@ -49,6 +49,32 @@ def search_key(player) -> str:
     return " ".join(words)
 
 
+# A player who played fewer than this many games last season scored about one
+# point a week under his rank, 2011-2025 (PLAN.md step 17). Shown, never acted on.
+LOST_SEASON_GAMES = 8
+
+
+def lost_season_ids(season: int) -> set[int]:
+    """ESPN ids of veterans who played fewer than LOST_SEASON_GAMES games last season."""
+    import polars as pl
+
+    from ..data.nflverse import load_player_ids, load_weekly_stats
+
+    stats = load_weekly_stats([season - 1]).filter(pl.col("season_type") == "REG")
+    games = dict(stats.group_by("player_id").len().iter_rows())
+    ids = load_player_ids().filter(
+        pl.col("espn_id").is_not_null()
+        & pl.col("gsis_id").is_not_null()
+        & pl.col("draft_year").is_not_null()
+        & (pl.col("draft_year") < season)
+    )
+    return {
+        int(r["espn_id"])
+        for r in ids.iter_rows(named=True)
+        if games.get(r["gsis_id"], 0) < LOST_SEASON_GAMES
+    }
+
+
 @dataclass
 class DraftSession:
     bundle: object
@@ -59,6 +85,7 @@ class DraftSession:
     my_slot: int
     teams: dict[int, str] = field(default_factory=dict)
     drafted: list[int] = field(default_factory=list)
+    lost_season: set[int] = field(default_factory=set)
 
     def __post_init__(self):
         self.by_id = {p.espn_id: p for p in self.bundle.projections.projections}
@@ -199,6 +226,7 @@ class DraftSession:
                     "adp": adp.get(p.espn_id),
                     "lasts": survival.get(p.espn_id),
                     "search": search_key(p),
+                    "lost_season": p.espn_id in self.lost_season,
                 }
                 for p in available
             ],
