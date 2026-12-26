@@ -13,47 +13,47 @@
   "nfl_week_at_capture": 13,
   "records": {
     "1": [
-      5,
+      6,
       7,
-      1505.68
+      1611.1000000000001
     ],
     "10": [
       5,
-      7,
-      1610.6599999999999
+      8,
+      1687.8
     ],
     "4": [
-      9,
+      10,
       3,
-      1724.0
+      1899.02
     ],
     "5": [
       6,
-      6,
-      1538.1
+      7,
+      1655.1599999999999
     ],
     "6": [
-      7,
+      8,
       5,
-      1733.7199999999998
+      1859.3999999999999
     ],
     "7": [
+      7,
       6,
-      6,
-      1435.98
+      1566.66
     ],
     "8": [
       8,
-      4,
-      1698.32
+      5,
+      1804.72
     ],
     "9": [
       2,
-      10,
-      1418.06
+      11,
+      1507.52
     ]
   },
-  "results_week": 13,
+  "results_week": 14,
   "schema": 1,
   "season": 2026,
   "teams": {
@@ -77,7 +77,7 @@
         "slot_id": 20
       },
       {
-        "actual": 5.0,
+        "actual": 4.5,
         "espn_id": -16034,
         "injury_status": null,
         "name": "Texans D/ST",
@@ -214,7 +214,7 @@
         "slot_id": 4
       },
       {
-        "actual": null,
+        "actual": 21.9,
         "espn_id": 4241389,
         "injury_status": "ACTIVE",
         "name": "CeeDee Lamb",
@@ -268,7 +268,7 @@
         "slot_id": 20
       },
       {
-        "actual": 11.4,
+        "actual": 11.7,
         "espn_id": 4569987,
         "injury_status": "ACTIVE",
         "name": "Jaylen Warren",
@@ -295,7 +295,7 @@
         "slot_id": 2
       },
       {
-        "actual": null,
+        "actual": 7.6,
         "espn_id": 4361579,
         "injury_status": "ACTIVE",
         "name": "Javonte Williams",
@@ -331,7 +331,7 @@
         "slot_id": 20
       },
       {
-        "actual": 6.5,
+        "actual": 7.5,
         "espn_id": -16002,
         "injury_status": null,
         "name": "Bills D/ST",
@@ -486,7 +486,7 @@
         "slot_id": 20
       },
       {
-        "actual": null,
+        "actual": 16.6,
         "espn_id": 4576297,
         "injury_status": "ACTIVE",
         "name": "AJ Barner",
@@ -650,7 +650,7 @@
         "slot_id": 20
       },
       {
-        "actual": null,
+        "actual": 26.5,
         "espn_id": 4426385,
         "injury_status": "ACTIVE",
         "name": "Zach Charbonnet",
@@ -715,7 +715,7 @@
         "slot_id": 4
       },
       {
-        "actual": null,
+        "actual": 5.3,
         "espn_id": 4426354,
         "injury_status": "ACTIVE",
         "name": "George Pickens",
@@ -769,7 +769,7 @@
         "slot_id": 6
       },
       {
-        "actual": null,
+        "actual": 5.0,
         "espn_id": 3953687,
         "injury_status": "ACTIVE",
         "name": "Brandon Aubrey",
@@ -879,7 +879,7 @@
         "slot_id": 20
       },
       {
-        "actual": null,
+        "actual": 7.82,
         "espn_id": 2577417,
         "injury_status": "ACTIVE",
         "name": "Dak Prescott",
@@ -969,7 +969,7 @@
         "slot_id": 20
       },
       {
-        "actual": null,
+        "actual": 6.28,
         "espn_id": 3912547,
         "injury_status": "ACTIVE",
         "name": "Sam Darnold",
@@ -980,7 +980,7 @@
     ],
     "8": [
       {
-        "actual": null,
+        "actual": 5.2,
         "espn_id": 4430878,
         "injury_status": "ACTIVE",
         "name": "Jaxon Smith-Njigba",
@@ -1070,7 +1070,7 @@
         "slot_id": 20
       },
       {
-        "actual": null,
+        "actual": 15.5,
         "espn_id": -16026,
         "injury_status": null,
         "name": "Seahawks D/ST",
