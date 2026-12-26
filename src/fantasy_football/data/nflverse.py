@@ -70,7 +70,21 @@ def load_consensus_board(board: str = DEFAULT_BOARD, refresh: bool = False) -> p
 
     return (
         frame.filter(pl.col("page_type") == board)
-        .select(["player", "pos", "team", "ecr", "sd", "best", "worst", "bye", "scrape_date"])
+        .with_columns(pl.col("id").cast(pl.Int64, strict=False).alias("fantasypros_id"))
+        .select(
+            [
+                "player",
+                "pos",
+                "team",
+                "ecr",
+                "sd",
+                "best",
+                "worst",
+                "bye",
+                "scrape_date",
+                "fantasypros_id",
+            ]
+        )
         .sort("ecr")
     )
 

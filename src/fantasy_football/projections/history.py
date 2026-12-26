@@ -78,7 +78,21 @@ def preseason_board(season: int, refresh: bool = False) -> pl.DataFrame:
         .sort("ecr")
         .with_columns(pl.lit(season).alias("season"))
         .with_columns(pl.col("ecr").rank("ordinal").over("pos").cast(pl.Int32).alias("pos_rank"))
-        .select(["season", "player", "pos", "team", "ecr", "sd", "best", "worst", "pos_rank"])
+        .with_columns(pl.col("id").cast(pl.Int64, strict=False).alias("fantasypros_id"))
+        .select(
+            [
+                "season",
+                "player",
+                "pos",
+                "team",
+                "ecr",
+                "sd",
+                "best",
+                "worst",
+                "pos_rank",
+                "fantasypros_id",
+            ]
+        )
     )
 
 

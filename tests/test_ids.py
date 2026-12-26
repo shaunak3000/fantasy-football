@@ -115,3 +115,37 @@ class TestAttachEspnIds:
         assert r.total == 2
         assert r.match_rate == 0.5
         assert "1/2 matched" in r.summary()
+
+
+class TestNamesakes:
+    """Three Mike Williams WRs: the 2021-24 board matched the one born in 1984."""
+
+    ROWS = [
+        ("Mike Williams", "WR", "FA", 3045138, "00-0033536", 16377, 1),
+        ("Mike Williams", "WR", "FA", 13489, "00-0027702", 9694, 2),
+        ("Mike Williams", "WR", "FA", 8425, "00-0023452", None, 3),
+        ("Puka Nacua", "WR", "LAR", 9, "g9", 19, 4),
+        ("Puka Nacua", "WR", "FA", None, "g99", None, 5),
+    ]
+
+    @pytest.fixture(autouse=True)
+    def namesakes(self, monkeypatch):
+        schema = ["name", "position", "team", "espn_id", "gsis_id", "fantasypros_id", "sleeper_id"]
+        frame = pl.DataFrame(self.ROWS, schema=schema, orient="row")
+        monkeypatch.setattr(ids_mod, "load_player_ids", lambda refresh=False: frame)
+
+    def test_a_shared_name_is_refused_rather_than_guessed(self):
+        report = attach_espn_ids(board([("Mike Williams", "WR", "LAC")]))
+        assert report.matched["espn_id"].to_list() == [None]
+
+    def test_the_fantasypros_id_picks_the_right_namesake(self):
+        frame = board([("Mike Williams", "WR", "LAC")]).with_columns(
+            pl.lit(16377).alias("fantasypros_id")
+        )
+        matched = attach_espn_ids(frame).matched
+        assert matched["gsis_id"].to_list() == ["00-0033536"]
+        assert matched["fantasypros_id"].to_list() == [16377]
+
+    def test_a_namesake_with_no_espn_id_does_not_block_the_match(self):
+        matched = attach_espn_ids(board([("Puka Nacua", "WR", "LAR")])).matched
+        assert matched["espn_id"].to_list() == [9]

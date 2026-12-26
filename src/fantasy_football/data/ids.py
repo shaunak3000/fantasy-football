@@ -120,13 +120,15 @@ def build_bridge(refresh: bool = False) -> pl.DataFrame:
         .filter(pl.col("norm_name") != "")
     )
 
-    # Prefer rows that actually carry an ESPN id, so a duplicate name does not
-    # resolve to the copy that would be useless downstream.
-    return (
-        bridge.with_columns(pl.col("espn_id").is_null().alias("_no_espn"))
-        .sort(["norm_name", "position", "_no_espn"])
-        .unique(subset=["norm_name", "position"], keep="first")
-        .drop("_no_espn")
+    # Where a name is shared, rows without an ESPN id are dropped: a retired or
+    # college namesake is useless downstream. Several namesakes that all carry
+    # an ESPN id are kept, every one of them, so that the name tiers below see
+    # the ambiguity and refuse it. Keeping just one silently matched the 2021-24
+    # Mike Williams to a namesake born in 1984 who never played.
+    has_espn = pl.col("espn_id").is_not_null()
+    any_espn = has_espn.any().over(["norm_name", "position"])
+    return bridge.filter(has_espn | ~any_espn).unique(
+        subset=["norm_name", "position", "espn_id", "gsis_id"], keep="first"
     )
 
 
@@ -139,11 +141,21 @@ def attach_espn_ids(
 ) -> MatchReport:
     """Attach `espn_id` and `gsis_id` to any frame carrying player names.
 
-    Matches on normalized name plus position first, then falls back to name alone
-    for players whose position disagrees between sources (a TE listed as WR, say).
-    Team defenses resolve by team abbreviation, since they have no player row.
+    A frame that carries FantasyPros' own `fantasypros_id` (both ranking loaders
+    do) matches on it exactly, before any name is compared. Otherwise, and for
+    whatever that misses, matches on normalized name plus position, then name
+    alone for players whose position disagrees between sources (a TE listed as
+    WR, say), then surname. Every name tier refuses a name that more than one
+    player answers to. Team defenses resolve by team abbreviation elsewhere,
+    since they have no player row.
     """
     bridge = build_bridge(refresh=refresh)
+
+    carries_fp_id = "fantasypros_id" in frame.columns
+    if carries_fp_id:
+        frame = frame.rename({"fantasypros_id": "_fp_key"}).with_columns(
+            pl.col("_fp_key").cast(pl.Int64, strict=False)
+        )
 
     keyed = frame.with_columns(
         pl.col(name_col).map_elements(normalize_name, return_dtype=pl.String).alias("norm_name"),
@@ -151,11 +163,46 @@ def attach_espn_ids(
         pl.col(team_col).map_elements(normalize_team, return_dtype=pl.String).alias("norm_team"),
     )
 
-    on_name_pos = bridge.select(
-        ["norm_name", "position", "espn_id", "gsis_id", "fantasypros_id"]
-    ).rename({"position": "norm_pos"})
+    on_name_pos = (
+        bridge.group_by(["norm_name", "position"])
+        .agg(
+            pl.len().alias("n"),
+            pl.first("espn_id"),
+            pl.first("gsis_id"),
+            pl.first("fantasypros_id"),
+        )
+        .filter(pl.col("n") == 1)
+        .drop("n")
+        .rename({"position": "norm_pos"})
+    )
 
     matched = keyed.join(on_name_pos, on=["norm_name", "norm_pos"], how="left")
+
+    if carries_fp_id:
+        by_fp = (
+            load_player_ids(refresh=refresh)
+            .filter(pl.col("fantasypros_id").is_not_null())
+            .group_by("fantasypros_id")
+            .agg(pl.len().alias("n"), pl.first("espn_id"), pl.first("gsis_id"))
+            .filter(pl.col("n") == 1)
+            .select(
+                pl.col("fantasypros_id").alias("_fp_key"),
+                pl.col("espn_id").alias("espn_id_fp"),
+                pl.col("gsis_id").alias("gsis_id_fp"),
+            )
+        )
+        matched = (
+            matched.join(by_fp, on="_fp_key", how="left")
+            .with_columns(
+                pl.coalesce(["espn_id_fp", "espn_id"]).alias("espn_id"),
+                pl.coalesce(["gsis_id_fp", "gsis_id"]).alias("gsis_id"),
+                pl.when(pl.col("espn_id_fp").is_not_null() | pl.col("gsis_id_fp").is_not_null())
+                .then(pl.col("_fp_key"))
+                .otherwise(pl.col("fantasypros_id"))
+                .alias("fantasypros_id"),
+            )
+            .drop(["espn_id_fp", "gsis_id_fp"])
+        )
 
     # Name-only fallback, restricted to names that are unambiguous in the bridge.
     unique_names = (
@@ -219,6 +266,8 @@ def attach_espn_ids(
             .drop(["espn_id_sn", "gsis_id_sn", "fp_id_sn"])
         )
 
+    if carries_fp_id:
+        matched = matched.drop("_fp_key")
     unmatched = matched.filter(pl.col("espn_id").is_null() & (pl.col("norm_pos") != "DST"))
 
     return MatchReport(matched=matched, unmatched=unmatched, total=frame.height)
