@@ -189,7 +189,12 @@ class SimulationContext:
                 )
             )
         return simulate(
-            teams, self.schedule, self.playoff_teams, trials=self.trials, seed=self.seed
+            teams,
+            self.schedule,
+            self.playoff_teams,
+            trials=self.trials,
+            seed=self.seed,
+            playoff_matchup_weeks=self.settings.playoff_matchup_length,
         )
 
 

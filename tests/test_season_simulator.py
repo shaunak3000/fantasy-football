@@ -32,7 +32,9 @@ class TestSimulate:
     def outcome(self):
         teams = league([120, 115, 110, 105, 100, 95, 90, 85])
         ids = [t.team_id for t in teams]
-        return simulate(teams, round_robin(ids, 13), playoff_teams=4, trials=400)
+        return simulate(
+            teams, round_robin(ids, 13), playoff_teams=4, trials=400, playoff_matchup_weeks=1
+        )
 
     def test_championship_probabilities_sum_to_one(self, outcome):
         assert sum(outcome.championship.values()) == pytest.approx(1.0, abs=1e-6)
@@ -71,7 +73,14 @@ class TestRiskMatters:
         ]
         teams = [steady, volatile, *strong]
         ids = [t.team_id for t in teams]
-        outcome = simulate(teams, round_robin(ids, 13), playoff_teams=4, trials=1500, seed=7)
+        outcome = simulate(
+            teams,
+            round_robin(ids, 13),
+            playoff_teams=4,
+            trials=1500,
+            seed=7,
+            playoff_matchup_weeks=1,
+        )
         assert outcome.championship[2] > outcome.championship[1]
 
 
@@ -80,13 +89,15 @@ class TestBankedResults:
         teams = league([100] * 8)
         teams[0].wins = 10
         ids = [t.team_id for t in teams]
-        outcome = simulate(teams, round_robin(ids, 3), playoff_teams=4, trials=400)
+        outcome = simulate(
+            teams, round_robin(ids, 3), playoff_teams=4, trials=400, playoff_matchup_weeks=1
+        )
         assert outcome.playoffs[1] > outcome.playoffs[2]
 
     def test_no_remaining_games_still_produces_a_champion(self):
         teams = league([100] * 4)
         schedule = {t.team_id: [] for t in teams}
-        outcome = simulate(teams, schedule, playoff_teams=2, trials=50)
+        outcome = simulate(teams, schedule, playoff_teams=2, trials=50, playoff_matchup_weeks=1)
         assert sum(outcome.championship.values()) == pytest.approx(1.0, abs=1e-6)
 
 
@@ -98,15 +109,26 @@ class TestBracket:
     championship totals.
     """
 
-    def _pairing(self, strengths, trials=4000, seed=1):
+    def _pairing(self, strengths, trials=4000, seed=1, weeks=1):
         """Champion shares when seeds are separated by huge scoring gaps."""
         means = np.array(strengths, dtype=float)
         sds = np.full(len(strengths), 1e-3)
         qualifiers = np.tile(np.arange(len(strengths))[:, None], (1, trials))
         winners = _bracket_winners(
-            qualifiers, np.tile(means[:, None], (1, trials)), sds, default_rng(seed)
+            qualifiers, np.tile(means[:, None], (1, trials)), sds, default_rng(seed), weeks
         )
         return {i: float((winners == i).mean()) for i in range(len(strengths))}
+
+    def test_two_week_rounds_favour_the_stronger_team(self):
+        """Two weeks at the same true strength: twice the gap, only sqrt(2) the noise."""
+        means = np.array([110.0, 100.0])
+        sds = np.full(2, 25.0)
+        qualifiers = np.tile(np.arange(2)[:, None], (1, 40000))
+        strength = np.tile(means[:, None], (1, 40000))
+        one = (_bracket_winners(qualifiers, strength, sds, default_rng(2), 1) == 0).mean()
+        two = (_bracket_winners(qualifiers, strength, sds, default_rng(2), 2) == 0).mean()
+        assert 0.59 < one < 0.63  # P(N(10, 35) > 0) = 0.61
+        assert 0.64 < two < 0.68  # P(N(20, 50) > 0) = 0.66
 
     def test_the_top_seed_plays_the_bottom_seed(self):
         """1v4 and 2v3, so seed 2 reaches the final when seed 1 is unbeatable."""
@@ -152,15 +174,15 @@ class TestDeltasCarryTheirOwnError:
     def test_an_identical_rerun_is_exactly_zero(self):
         """Common random numbers: no change must mean no measured change."""
         teams, schedule = self._league()
-        before = simulate(teams, schedule, 4, trials=2000, seed=3)
-        after = simulate(teams, schedule, 4, trials=2000, seed=3)
+        before = simulate(teams, schedule, 4, trials=2000, seed=3, playoff_matchup_weeks=1)
+        after = simulate(teams, schedule, 4, trials=2000, seed=3, playoff_matchup_weeks=1)
         assert paired_delta(before, after, 1) == (0.0, 0.0)
 
     def test_a_real_improvement_clears_its_own_error(self):
         teams, schedule = self._league()
-        before = simulate(teams, schedule, 4, trials=20000, seed=3)
+        before = simulate(teams, schedule, 4, trials=20000, seed=3, playoff_matchup_weeks=1)
         teams[7].weekly_mean += 15.0
-        after = simulate(teams, schedule, 4, trials=20000, seed=3)
+        after = simulate(teams, schedule, 4, trials=20000, seed=3, playoff_matchup_weeks=1)
         delta, stderr = paired_delta(before, after, 8)
         assert delta > stderr > 0.0
 
@@ -168,9 +190,9 @@ class TestDeltasCarryTheirOwnError:
         teams, schedule = self._league()
         errors = []
         for trials in (500, 20000):
-            before = simulate(teams, schedule, 4, trials=trials, seed=5)
+            before = simulate(teams, schedule, 4, trials=trials, seed=5, playoff_matchup_weeks=1)
             teams[7].weekly_mean += 2.0
-            after = simulate(teams, schedule, 4, trials=trials, seed=5)
+            after = simulate(teams, schedule, 4, trials=trials, seed=5, playoff_matchup_weeks=1)
             teams[7].weekly_mean -= 2.0
             errors.append(paired_delta(before, after, 8)[1])
         assert errors[1] < errors[0]
@@ -197,7 +219,9 @@ class TestMeanUncertainty:
                 )
                 for i, mean in enumerate([140, 120, 118, 116, 114, 112, 110, 100])
             ]
-            return simulate(teams, schedule, 4, trials=20000, seed=11).championship[1]
+            return simulate(
+                teams, schedule, 4, trials=20000, seed=11, playoff_matchup_weeks=1
+            ).championship[1]
 
         assert odds(15.0) < odds(0.0)
 
@@ -220,17 +244,28 @@ class TestWeeksAreNotAllTheSame:
     def test_flat_weekly_means_reproduce_the_scalar_result_exactly(self):
         """The change must be invisible to everything `check_simulator` validated."""
         schedule = round_robin([1, 2, 3, 4], 6)
-        scalar = simulate(self._teams(None), schedule, 2, trials=3000, seed=7)
-        flat = simulate(self._teams((120.0,) * 6), schedule, 2, trials=3000, seed=7)
+        scalar = simulate(
+            self._teams(None), schedule, 2, trials=3000, seed=7, playoff_matchup_weeks=1
+        )
+        flat = simulate(
+            self._teams((120.0,) * 6), schedule, 2, trials=3000, seed=7, playoff_matchup_weeks=1
+        )
         for tid in (1, 2, 3, 4):
             assert np.array_equal(scalar.title_draws[tid], flat.title_draws[tid])
             assert scalar.mean_wins[tid] == flat.mean_wins[tid]
 
     def test_a_bye_crunch_costs_wins(self):
         schedule = round_robin([1, 2, 3, 4], 6)
-        flat = simulate(self._teams(None), schedule, 2, trials=6000, seed=3)
+        flat = simulate(
+            self._teams(None), schedule, 2, trials=6000, seed=3, playoff_matchup_weeks=1
+        )
         crunched = simulate(
-            self._teams((120.0, 120.0, 60.0, 60.0, 120.0, 120.0)), schedule, 2, trials=6000, seed=3
+            self._teams((120.0, 120.0, 60.0, 60.0, 120.0, 120.0)),
+            schedule,
+            2,
+            trials=6000,
+            seed=3,
+            playoff_matchup_weeks=1,
         )
         assert crunched.mean_wins[1] < flat.mean_wins[1] - 0.5
 
@@ -251,15 +286,21 @@ class TestWeeksAreNotAllTheSame:
         same_season_strong_bracket[0].weekly_mean = 10.0
         same_season_strong_bracket[0].playoff_mean = 120.0
 
-        a = simulate(byed, schedule, 4, trials=4000, seed=11)
-        b = simulate(weak_throughout, schedule, 4, trials=4000, seed=11)
-        c = simulate(same_season_strong_bracket, schedule, 4, trials=4000, seed=11)
+        a = simulate(byed, schedule, 4, trials=4000, seed=11, playoff_matchup_weeks=1)
+        b = simulate(weak_throughout, schedule, 4, trials=4000, seed=11, playoff_matchup_weeks=1)
+        c = simulate(
+            same_season_strong_bracket, schedule, 4, trials=4000, seed=11, playoff_matchup_weeks=1
+        )
 
         assert a.championship[1] > b.championship[1] + 0.2
         assert np.array_equal(a.title_draws[1], c.title_draws[1])
 
     def test_a_short_tuple_falls_back_to_the_flat_mean(self):
         schedule = round_robin([1, 2, 3, 4], 6)
-        short = simulate(self._teams((120.0, 120.0)), schedule, 2, trials=2000, seed=5)
-        scalar = simulate(self._teams(None), schedule, 2, trials=2000, seed=5)
+        short = simulate(
+            self._teams((120.0, 120.0)), schedule, 2, trials=2000, seed=5, playoff_matchup_weeks=1
+        )
+        scalar = simulate(
+            self._teams(None), schedule, 2, trials=2000, seed=5, playoff_matchup_weeks=1
+        )
         assert np.array_equal(short.title_draws[1], scalar.title_draws[1])

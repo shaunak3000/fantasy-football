@@ -2,8 +2,11 @@
 
 This is the objective the whole project is nominally about, and in this league
 it diverges sharply from "score the most points". Four of eight teams make the
-playoffs, so qualifying is close to free; the title is then two single-game coin
-flips. A team can lead the league all year and win nothing.
+playoffs, so qualifying is close to free; the title is then two short knockout
+rounds, each decided over the league's playoff matchup length (two weeks in
+2026, read from the league settings rather than assumed, since the format can
+change from one season to the next). A team can lead the league all year and
+win nothing.
 
 That has a concrete consequence the points-maximizing view misses entirely: once
 a playoff berth is secure, additional regular-season points are worth almost
@@ -106,6 +109,8 @@ def simulate(
     playoff_teams: int,
     trials: int = 2000,
     seed: int = 0,
+    *,
+    playoff_matchup_weeks: int,
 ) -> SeasonOutcome:
     """Play the rest of the season repeatedly and count titles.
 
@@ -127,6 +132,10 @@ def simulate(
     that happened 36% of the time, and lost to "rank them by their record".
     `mean_uncertainty` draws each team's true strength once per trial, so a
     thirteen-week run no longer assumes it knew the answer in week 3.
+
+    `playoff_matchup_weeks` is how many weeks each playoff matchup spans, from the
+    league's settings (`playoff_matchup_length`). It is required because it is a
+    fact about this season's league, and a default would quietly assume one.
     """
     if not teams or trials <= 0:
         return SeasonOutcome(trials=max(trials, 0))
@@ -206,7 +215,7 @@ def simulate(
     berths = np.zeros(n, dtype=np.float64)
     np.add.at(berths, qualifiers.ravel(), 1.0)
 
-    champions = _bracket_winners(qualifiers, true_means, sds, rng)
+    champions = _bracket_winners(qualifiers, true_means, sds, rng, playoff_matchup_weeks)
     title_draws = {ids[i]: (champions == i) for i in range(n)}
 
     return SeasonOutcome(
@@ -219,7 +228,7 @@ def simulate(
 
 
 def _bracket_winners(
-    qualifiers: np.ndarray, true_means: np.ndarray, sds: np.ndarray, rng
+    qualifiers: np.ndarray, true_means: np.ndarray, sds: np.ndarray, rng, weeks_per_round: int
 ) -> np.ndarray:
     """Single elimination from the given seeding: best seed plays worst.
 
@@ -228,6 +237,11 @@ def _bracket_winners(
     team that was better than projected all season is still better than
     projected in the final. Returns the champion's row for each trial.
 
+    A matchup spanning `weeks_per_round` weeks is decided by the total over them:
+    the same true strength each week, so the total's centre scales with the
+    weeks and its spread only with their square root. Longer rounds favour the
+    stronger team.
+
     With an odd number left the top seed takes the bye, which is the only
     sensible reading of "best seed plays worst" and the case the previous
     implementation silently dropped a team on.
@@ -235,8 +249,9 @@ def _bracket_winners(
     trial_index = np.arange(qualifiers.shape[1])
 
     def play(rows: np.ndarray) -> np.ndarray:
-        centre = true_means[rows, trial_index]
-        return centre + rng.normal(0.0, 1.0, size=rows.shape) * sds[rows]
+        centre = true_means[rows, trial_index] * weeks_per_round
+        spread = sds[rows] * np.sqrt(weeks_per_round)
+        return centre + rng.normal(0.0, 1.0, size=rows.shape) * spread
 
     remaining = qualifiers
     while remaining.shape[0] > 1:

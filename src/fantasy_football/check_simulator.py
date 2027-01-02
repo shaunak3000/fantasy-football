@@ -219,7 +219,14 @@ def main(argv: list[str]) -> int:
             )
             for team_id in scores
         ]
-        outcome = simulate(teams, remaining, playoff_teams, trials=TRIALS, seed=start)
+        outcome = simulate(
+            teams,
+            remaining,
+            playoff_teams,
+            trials=TRIALS,
+            seed=start,
+            playoff_matchup_weeks=settings.playoff_matchup_length,
+        )
 
         games = max(start - 1, 0)
         record_weights = {t: (banked[t][0] + 0.5) / (games + 1) for t in scores}

@@ -29,6 +29,7 @@ from fantasy_football.transactions.evaluate import (
 
 class Settings:
     starting_slots = {"QB": 1, "RB": 2, "WR": 2, "TE": 1, "RB/WR/TE": 1}
+    playoff_matchup_length = 1
 
 
 SETTINGS = Settings()
