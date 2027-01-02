@@ -8,7 +8,7 @@ A full-season manager for an ESPN fantasy league, built around one rule: **no st
 
 | | measured result |
 |---|---|
-| **Weekly lineups** | Legal by construction, never starts a player who is out or on bye. The in-season scoring edge is **unmeasured** — see the note below |
+| **Weekly lineups** | Legal by construction, never starts a player who is out or on bye. Against what the other managers really started in 2026: **no edge**, -0.8 points a week (+/-1.1) — see the note below |
 | **Draft** | +81 points a season over the humans, from a rule that fits on one line |
 | **Waivers / trades** | advisory — priced in championship probability, not yet validated |
 
@@ -63,11 +63,13 @@ of historical data into `data/cache/` — expect one slow run, then it is cached
 
 This repo previously claimed the optimizer was worth +200 points a season, beating all eight managers. **That claim has been withdrawn.** It came from a replay that mapped ESPN's `defaultPositionId` through the lineup-slot enumeration rather than the player-position one, which silently dropped every quarterback, receiver and kicker and relabelled tight ends as receivers. It also compared against a lineup ESPN cannot supply: a request for a past week returns the roster and slots *as they stand today*, so the "manager" baseline was the lineup they finished with, scored against every week of the season.
 
-Measured against what the managers really scored, from the scoreboard itself, the projection-maximizing lineup is worth **+0.5 points a week across eight teams, with a spread of 3.7** — indistinguishable from zero, and that comparison already flatters the optimizer. The honest position is that the in-season edge is unmeasured rather than established. See `PLAN.md` step 8.
+Measured against what the managers really scored, from the scoreboard itself, the projection-maximizing lineup is worth **+0.5 points a week across eight teams, with a spread of 3.7** — indistinguishable from zero, and that comparison already flatters the optimizer. See `PLAN.md` step 8.
 
-Settling it needs lineups recorded as they happen, so the repo now does that: `weekly.py` captures every roster on each run into `data/snapshots/`, which is committed rather than gitignored. **Run it weekly during the season — a week that passes uncaptured is unrecoverable.** `check_snapshots` shows coverage.
+Settling it needed lineups recorded as they happen, so `weekly.py` captures every roster on each run into `data/snapshots/`, committed rather than gitignored. **Run it weekly during the season — a week that passes uncaptured is unrecoverable.** `check_snapshots` shows coverage.
 
-**Roster moves** are priced as a change in P(finishing first), simulated through the actual playoff bracket. In a league where 4 of 8 qualify and the title is two single-game coin flips, points and championships genuinely diverge.
+The 2026 season settled it. `check_optimizer` replays each captured week: the optimizer picks from the same roster with the same projections, and a week counts only when the captured lineup adds up to exactly the score ESPN recorded. Against the other seven managers the optimizer scored **-0.8 points a week (+/-1.1)**, better in 27 team-weeks and worse in 29, and would have turned 2 of their losses into wins and 4 wins into losses. These managers set lineups about as well as ESPN's projections do. See `PLAN.md` step 20.
+
+**Roster moves** are priced as a change in P(finishing first), simulated through the actual playoff bracket. In a league where 4 of 8 qualify and the title is two short knockout rounds (two weeks each in 2026, read from the league's settings), points and championships genuinely diverge.
 
 ## ESPN credentials
 
